@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrew Sarraiocco Portfolio</title>
-<meta name="claude:search" content="A personal engineering portfolio website for a mechanical engineering student, styled as a pitch-black site over a starfield with glowing holographic accents. Visitors see glowing project reticles, and project pages with challenge, solution and result panels. Visitors see a rotating wireframe production fixture crackling with electric arcs and a section on power, space and engineering for people. Futuristic sci-fi engineering look, like a control interface.">
+<meta name="claude:search" content="A personal engineering portfolio website for a mechanical engineering student, styled as a pitch-black site over a starfield with glowing holographic accents. Visitors see glowing project reticles, and project pages with challenge, solution and result panels. Visitors see a rotating wireframe production fixture crackling with electric arcs and a section on power, space and engineering for people. The owner can switch on an edit mode to change text and photos. Futuristic sci-fi engineering look, like a control interface.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -37,7 +37,7 @@ nav ul a{text-decoration:none;font-size:15px;padding:10px 0;display:inline-block
 nav ul a:hover,nav ul a:focus-visible{color:var(--cy)}
 </style>
 <nav aria-label="Main">
-  <a class="me" href="#home" data-go="top"><i></i>Andrew Sarraiocco</a>
+  <a class="me" href="#home" data-go="top"><i></i><span id="brand">Andrew Sarraiocco</span></a>
   <ul>
     <li><a href="#home" data-go="drives">Mission</a></li>
     <li><a href="#home" data-go="work">Projects</a></li>
@@ -74,22 +74,11 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--cy)}
 </style>
 <section class="band hero" id="top">
  <div class="wrap hgrid">
-  <div>
-   <div class="mono pre">Mechanical Engineering · Rutgers · Class of 2027</div>
-   <h1>Hardware that has to work.</h1>
-   <p class="lede">I'm drawn to engineering problems that make the world better: the electrification that powers it today, and the spacecraft that will take us further. So far I've built production tooling at ABB, commissioned hospital airflow controls with Schneider Electric, written analysis the DHS Transportation Security Lab adopted, and built lab instruments that beat commercial ones.</p>
-   <div class="readout">
-    <div><b>30 → <em>50+</em></b><span>Units a week after my tooling at ABB</span></div>
-    <div><b>~200</b><span>Hospital control boxes commissioned</span></div>
-    <div><b><em>$5</em> vs $1,500</b><span>My torque gauge vs the commercial unit</span></div>
-    <div><b><em>1st</em> place</b><span>Social Good, Rutgers IEEE Build-a-thon</span></div>
-   </div>
-   <div class="cta"><a class="btn" href="#home" data-go="work">See the projects</a><a class="btn ghost" href="#home" data-go="contact">Get in touch</a></div>
-  </div>
+  <div id="heroL"></div>
   <div class="holo">
    <canvas id="sat" role="img" aria-label="Rotating wireframe of a production fixture with custom tooling clamping a part, with readouts for failure rate, cycle time and weekly output"></canvas>
-   <div class="hud"><div><span>Failure rate</span><b>−15%+</b></div><div><span>Cycle time</span><b>−15%+</b></div><div><span>Output per week</span><b class="o">30 → 50+</b></div></div>
-   <a href="#abb">ABB production tooling →</a>
+   <div class="hud" id="hud"></div>
+   <a id="heroLink" href="#abb"></a>
   </div>
  </div>
 </section>
@@ -106,31 +95,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--cy)}
 .drv a{margin-top:auto;color:var(--c,#5fe3ff);font-size:14px;text-decoration:none;display:inline-flex;min-height:36px;align-items:center}
 .drv a:hover{text-decoration:underline}
 </style>
-<section class="band" id="drives">
- <div class="wrap">
-  <div class="sec-h"><h2>What drives me</h2><span class="mono">Engineering that helps the world</span></div>
-  <div class="drv">
-   <article style="--c:#ffd84a">
-    <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M30 3 10 31h14l-4 20 24-30H29z" fill="none" stroke="#ffd84a" stroke-width="2.5" stroke-linejoin="round"/></svg>
-    <h3>Power and electrification</h3>
-    <p>Electrification is how the world gets cleaner, more reliable energy. My internships at ABB and Schneider Electric put me inside the companies building it, from production lines to the controls that run a hospital's air.</p>
-    <a href="#abb">ABB tooling →</a>
-   </article>
-   <article style="--c:#5fe3ff">
-    <svg viewBox="0 0 54 54" aria-hidden="true"><g fill="none" stroke="#5fe3ff" stroke-width="2.5"><circle cx="27" cy="27" r="7"/><ellipse cx="27" cy="27" rx="24" ry="9" transform="rotate(-25 27 27)"/></g><circle cx="47" cy="17" r="3" fill="#ff6a2b"/></svg>
-    <h3>Space</h3>
-    <p>It's the frontier I keep coming back to. I've simulated liquid hydrogen cooling a rocket nozzle wall and helped model a CubeSat's temperatures through its orbit.</p>
-    <a href="#nozzle">Rocket nozzle project →</a>
-   </article>
-   <article style="--c:#ff6a2b">
-    <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 46S7 34 7 19a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 15-20 27-20 27z" fill="none" stroke="#ff6a2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 24h7l3-6 5 12 3-6h8" fill="none" stroke="#ff6a2b" stroke-width="2"/></svg>
-    <h3>Engineering for people</h3>
-    <p>The best problems are the ones where someone's life gets better: a haptic vest that lets deaf-blind users navigate and talk, or airflow that keeps hospital patients safe.</p>
-    <a href="#voxvest">VoxVest →</a>
-   </article>
-  </div>
- </div>
-</section>
+<section class="band" id="drives"><div class="wrap" id="drivesW"></div></section>
 
 <style>
 .sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:clamp(28px,4vw,48px)}
@@ -153,15 +118,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--cy)}
 #more{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
 #more .card h3{font-size:20px}
 </style>
-<section class="band" id="work">
- <div class="wrap">
-  <div class="sec-h"><h2>Featured projects</h2><span class="mono">10 projects</span></div>
-  <div class="grid" id="featured"></div>
-  <div class="sec-h" style="margin-top:clamp(56px,7vw,88px)"><h2 style="font-size:clamp(28px,3.4vw,38px)">More work</h2></div>
-  <div class="grid" id="more"></div>
-  <p class="note">Drawings are stand-ins. Swap in your own photos and CAD renders.</p>
- </div>
-</section>
+<section class="band" id="work"><div class="wrap" id="workW"></div></section>
 
 <style>
 .xp a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) auto;gap:8px 28px;padding:24px 4px;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline;transition:background .2s}
@@ -174,12 +131,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--cy)}
 .xp .when{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--cy);white-space:nowrap}
 @media(max-width:720px){.xp a{grid-template-columns:1fr}.xp .when{white-space:normal}}
 </style>
-<section class="band" id="experience">
- <div class="wrap">
-  <div class="sec-h"><h2>Experience</h2><span class="mono">2024 → now</span></div>
-  <div class="xp" id="xp"></div>
- </div>
-</section>
+<section class="band" id="experience"><div class="wrap" id="xpW"></div></section>
 
 <style>
 #about{background:var(--bg2)}
@@ -194,22 +146,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--cy)}
 .sk p{font-size:14.5px;margin:0;color:#d4d4d0}
 @media(max-width:780px){.ab{grid-template-columns:1fr}.port{max-width:240px}}
 </style>
-<section class="band" id="about">
- <div class="wrap ab">
-  <div class="port brk"><img src="headshot.jpg" alt="Andrew Sarraiocco" width="720" height="900" loading="lazy"></div>
-  <div>
-   <h2>About</h2>
-   <p>I'm a mechanical engineering student at Rutgers–New Brunswick, graduating in May 2027 with a 3.93 GPA and Dean's List every semester. I want to use engineering to help people, and I'm interested in the whole process: design, prototyping, testing, manufacturing, field engineering and project management.</p>
-   <p>I've interned at the Department of Homeland Security's Transportation Security Lab, Schneider Electric and ABB. In the Tse Research Group I build instruments and I'm investigating atmospheric cold-plasma techniques for more efficient, sustainable nanomaterial synthesis. I'm looking for rotational programs and entry-level engineering roles where I can work across different areas and find where I do my best work.</p>
-   <div class="sk">
-    <div><h3>CAD and simulation</h3><p>SOLIDWORKS and SOLIDWORKS Simulation, Ansys Fluent (FEA, CFD), Thermal Desktop, Onshape, Fusion 360 (CAM), LTspice</p></div>
-    <div><h3>Hardware and fabrication</h3><p>Arduino, ESP32 and Raspberry Pi, PLCs and building management systems, soldering, mill and lathe, 3D printing</p></div>
-    <div><h3>Programming and analysis</h3><p>Python (NumPy, Pandas, SciPy, Matplotlib), MATLAB/Simulink, C++, Linux, Excel</p></div>
-    <div><h3>Certifications and honors</h3><p>Certified SOLIDWORKS Associate, GD&amp;T, Advanced Electrical Safety, OSHA 30-Hour Construction, CPR/AED. Pi Tau Sigma, Junior and Senior Year Engineering Merit Scholarships.</p></div>
-   </div>
-  </div>
- </div>
-</section>
+<section class="band" id="about"><div class="wrap ab" id="aboutW"></div></section>
 
 <style>
 #contact .box{background:var(--panel);border:1px solid var(--line);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:24px;align-items:center}
@@ -218,14 +155,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--cy)}
 .links{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:720px){#contact .box{grid-template-columns:1fr}}
 </style>
-<section class="band" id="contact">
- <div class="wrap">
-  <div class="box brk">
-   <div><h2>Let's build something.</h2><p>Email me at <b>andrew.sarraiocco@gmail.com</b>. I'm in Northfield and New Brunswick, New Jersey.</p></div>
-   <div class="links"><a class="btn" href="mailto:andrew.sarraiocco@gmail.com">Email</a><a class="btn ghost" href="https://www.linkedin.com/in/andrew-sarraiocco">LinkedIn</a><a class="btn ghost" href="Andrew%20Sarraiocco%20Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
-  </div>
- </div>
-</section>
+<section class="band" id="contact"><div class="wrap" id="contactW"></div></section>
 </main>
 
 <style>
@@ -268,139 +198,727 @@ details li::marker{color:var(--cy)}
 <style>
 footer{text-align:center;color:var(--mute);font-size:13px;padding:28px 16px;border-top:1px solid var(--line)}
 </style>
-<footer>© 2026 Andrew Sarraiocco</footer>
+<footer id="foot"></footer>
 
+<style>
+.sec-h h2.small{font-size:clamp(28px,3.4vw,38px)}
+#hud b em,.hud b em{font-style:normal;color:var(--hot)}
+#contact em{font-style:normal;font-weight:600;color:var(--ink)}
+.disc img.pic{position:relative;width:84%;height:84%;border-radius:50%;object-fit:cover}
+.port{position:relative}
+.port span{color:rgba(95,227,255,.35)}
+html.editing [contenteditable]{outline:1px dashed rgba(95,227,255,.5);outline-offset:3px;cursor:text;border-radius:2px}
+html.editing [contenteditable]:hover{background:rgba(95,227,255,.05)}
+html.editing [contenteditable]:focus{outline:2px solid var(--cy);background:rgba(95,227,255,.08)}
+html.editing [contenteditable]:empty::before{content:attr(data-ph);color:#5d6b75}
+html.editing .card:hover{transform:none}
+html.editing .ret .spin{animation:none}
+html.editing .chips span{min-width:40px}
+.add{display:inline-flex;align-items:center;min-height:36px;margin:8px 8px 0 0;padding:0 12px;font:500 14px Inter,sans-serif;color:var(--cy);background:transparent;border:1px dashed var(--cy);cursor:pointer}
+.imgctl{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.imgctl button,#edbar button{min-height:40px;padding:0 14px;font:600 14px Inter,sans-serif;border:1px solid var(--cy);background:#000;color:var(--cy);cursor:pointer;white-space:nowrap}
+.edf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:18px 0 0;font-size:14px}.edf dt{color:var(--mute)}.edf dd{margin:0;overflow-wrap:anywhere}
+#edbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 24px);padding:10px 12px;background:#000;border:1px solid var(--cy);box-shadow:var(--glow)}
+#edbar[hidden],#lock[hidden]{display:none}
+#edbar #edsave{background:var(--cy);color:#000}
+#edbar button:disabled{opacity:.5}
+#edmsg{font-size:14px;color:var(--ink)}#edmsg.bad{color:#ff8a65}
+#edbar small{color:var(--mute);font-size:13px;flex-basis:100%;max-width:560px}
+html.editing footer{padding-bottom:140px}
+#lock{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(0,0,0,.75);padding:16px;overflow:auto}
+#lock form{width:min(460px,100%);background:#05080c;border:1px solid var(--cy);padding:24px}
+#lock h2{font-size:26px;margin-bottom:10px}
+#lock p,#lock li{font-size:14.5px;color:#cfd8de}
+#lock ol{padding-left:20px;margin:8px 0 16px}
+#lock input{width:100%;min-height:46px;font:16px Inter,sans-serif;padding:0 12px;background:#000;color:var(--ink);border:1px solid var(--line)}
+#lock input:focus{outline:2px solid var(--cy)}
+#lock .row{display:flex;gap:10px;margin-top:14px}
+#lock button{min-height:44px;padding:0 18px;font:600 15px Inter,sans-serif;border:1px solid var(--cy);cursor:pointer}
+#lock .go{background:var(--cy);color:#000}#lock .no{background:transparent;color:var(--cy)}
+#lockmsg{min-height:20px;color:#ff8a65;font-size:14px;margin-top:10px}
+</style>
+<div id="edbar" hidden><button type="button" id="edsave">Save</button><button type="button" id="eddone">Done</button><button type="button" id="edlock">Sign out</button><span id="edmsg" role="status"></span><small>Click any outlined text to edit it. Wrap words in *asterisks* to highlight them. Empty bullets, skills and stats are removed when you save.</small></div>
+<div id="lock" hidden><form id="lockform">
+ <h2>Edit your portfolio</h2>
+ <p>Paste your GitHub key to unlock editing. Only a key that can write to this repository works, so visitors can't change anything.</p>
+ <ol><li>On GitHub, go to Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li><li>Under Repository access, choose Only select repositories and pick <b>portfolio</b>.</li><li>Under Permissions, set Contents to Read and write. Generate it, then paste it here.</li></ol>
+ <label for="ghtok" style="font-size:14px;color:var(--mute)">GitHub key</label>
+ <input id="ghtok" type="password" autocomplete="off" spellcheck="false">
+ <div class="row"><button class="go" type="submit">Unlock</button><button class="no" type="button" id="lockx">Cancel</button></div>
+ <div id="lockmsg" role="status"></div>
+ <p style="font-size:13px;color:var(--mute);margin:8px 0 0">The key stays in this browser only. Use Sign out on a shared computer.</p>
+</form></div>
+<input type="file" id="pick" accept="image/*" hidden>
+<script type="application/json" id="content-default">{
+ "site": {
+  "name": "Andrew Sarraiocco",
+  "footer": "© 2026 Andrew Sarraiocco"
+ },
+ "hero": {
+  "pre": "Mechanical Engineering · Rutgers · Class of 2027",
+  "h1": "Hardware that has to work.",
+  "lede": "I'm drawn to engineering problems that make the world better: the electrification that powers it today, and the spacecraft that will take us further. So far I've built production tooling at ABB, commissioned hospital airflow controls with Schneider Electric, written analysis the DHS Transportation Security Lab adopted, and built lab instruments that beat commercial ones.",
+  "stats": [
+   {
+    "v": "30 → *50+*",
+    "l": "Units a week after my tooling at ABB"
+   },
+   {
+    "v": "~200",
+    "l": "Hospital control boxes commissioned"
+   },
+   {
+    "v": "*$5* vs $1,500",
+    "l": "My torque gauge vs the commercial unit"
+   },
+   {
+    "v": "*1st* place",
+    "l": "Social Good, Rutgers IEEE Build-a-thon"
+   }
+  ],
+  "cta1": "See the projects",
+  "cta2": "Get in touch",
+  "hud": [
+   {
+    "k": "Failure rate",
+    "v": "−15%+"
+   },
+   {
+    "k": "Cycle time",
+    "v": "−15%+"
+   },
+   {
+    "k": "Output per week",
+    "v": "*30 → 50+*"
+   }
+  ],
+  "link": "ABB production tooling →",
+  "linkTo": "abb"
+ },
+ "drives": {
+  "h": "What drives me",
+  "tag": "Engineering that helps the world",
+  "items": [
+   {
+    "t": "Power and electrification",
+    "p": "Electrification is how the world gets cleaner, more reliable energy. My internships at ABB and Schneider Electric put me inside the companies building it, from production lines to the controls that run a hospital's air.",
+    "link": "ABB tooling →",
+    "to": "abb"
+   },
+   {
+    "t": "Space",
+    "p": "It's the frontier I keep coming back to. I've simulated liquid hydrogen cooling a rocket nozzle wall and helped model a CubeSat's temperatures through its orbit.",
+    "link": "Rocket nozzle project →",
+    "to": "nozzle"
+   },
+   {
+    "t": "Engineering for people",
+    "p": "The best problems are the ones where someone's life gets better: a haptic vest that lets deaf-blind users navigate and talk, or airflow that keeps hospital patients safe.",
+    "link": "VoxVest →",
+    "to": "voxvest"
+   }
+  ]
+ },
+ "work": {
+  "h": "Featured projects",
+  "tag": "10 projects",
+  "more": "More work",
+  "note": "Drawings are stand-ins. Swap in your own photos and CAD renders.",
+  "featured": [
+   "abb",
+   "voxvest",
+   "torque-gauge",
+   "schneider",
+   "dhs",
+   "nozzle"
+  ],
+  "others": [
+   "cubesat",
+   "sorter",
+   "knee-brace",
+   "wye-valve"
+  ]
+ },
+ "xp": {
+  "h": "Experience",
+  "tag": "2024 → now",
+  "items": [
+   {
+    "to": "abb",
+    "co": "ABB",
+    "role": "Manufacturing Engineering Intern",
+    "win": "Raised weekly throughput from 30 to 50+ units with new production tooling",
+    "when": "May – Aug 2026"
+   },
+   {
+    "to": "schneider",
+    "co": "Schneider Electric",
+    "role": "System Application Engineer Intern",
+    "win": "Automated HVAC airflow with ~200 control boxes in a NYC hospital",
+    "when": "Aug 2025 – May 2026"
+   },
+   {
+    "to": "dhs",
+    "co": "U.S. DHS Transportation Security Lab",
+    "role": "Mechanical Engineering Research Intern (ORISE)",
+    "win": "Built a curve-fitting method the lab adopted for ongoing testing",
+    "when": "May – Aug 2025"
+   },
+   {
+    "to": "torque-gauge",
+    "co": "Tse Research Group, Rutgers",
+    "role": "Undergraduate Researcher",
+    "win": "Built a torque gauge that outperformed a ~$1,500 commercial unit",
+    "when": "Sep 2024 – Present"
+   }
+  ]
+ },
+ "about": {
+  "h": "About",
+  "photo": "headshot.jpg",
+  "paras": [
+   "I'm a mechanical engineering student at Rutgers–New Brunswick, graduating in May 2027 with a 3.93 GPA and Dean's List every semester. I want to use engineering to help people, and I'm interested in the whole process: design, prototyping, testing, manufacturing, field engineering and project management.",
+   "I've interned at the Department of Homeland Security's Transportation Security Lab, Schneider Electric and ABB. In the Tse Research Group I build instruments and I'm investigating atmospheric cold-plasma techniques for more efficient, sustainable nanomaterial synthesis. I'm looking for rotational programs and entry-level engineering roles where I can work across different areas and find where I do my best work."
+  ],
+  "skills": [
+   {
+    "h": "CAD and simulation",
+    "p": "SOLIDWORKS and SOLIDWORKS Simulation, Ansys Fluent (FEA, CFD), Thermal Desktop, Onshape, Fusion 360 (CAM), LTspice"
+   },
+   {
+    "h": "Hardware and fabrication",
+    "p": "Arduino, ESP32 and Raspberry Pi, PLCs and building management systems, soldering, mill and lathe, 3D printing"
+   },
+   {
+    "h": "Programming and analysis",
+    "p": "Python (NumPy, Pandas, SciPy, Matplotlib), MATLAB/Simulink, C++, Linux, Excel"
+   },
+   {
+    "h": "Certifications and honors",
+    "p": "Certified SOLIDWORKS Associate, GD&T, Advanced Electrical Safety, OSHA 30-Hour Construction, CPR/AED. Pi Tau Sigma, Junior and Senior Year Engineering Merit Scholarships."
+   }
+  ]
+ },
+ "contact": {
+  "h": "Let's build something.",
+  "p": "Email me at *andrew.sarraiocco@gmail.com*. I'm in Northfield and New Brunswick, New Jersey.",
+  "email": "andrew.sarraiocco@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/andrew-sarraiocco",
+  "resume": "Andrew Sarraiocco Resume.pdf"
+ },
+ "projects": [
+  {
+   "id": "abb",
+   "icon": "tool",
+   "title": "Production Tooling Redesign",
+   "org": "ABB",
+   "tag": "Manufacturing Engineering Intern",
+   "when": "May 2026 – August 2026",
+   "place": "Hackettstown, NJ",
+   "tools": [
+    "Design for manufacturing",
+    "CAD",
+    "Engineering drawings",
+    "Excel",
+    "Work balancing",
+    "Process capability"
+   ],
+   "aim": "Help a growing production line make more units, more safely, with fewer failures.",
+   "head": "New tooling took weekly output from 30 units to more than 50.",
+   "c": "A component on a growing production line was holding output back: the operation took too long, failure rates were high, and the process needed to be safer for operators. Some critical tooling on the line also had no original documentation, so it couldn't be remade if it wore out.",
+   "s": [
+    "Gathered and analyzed line data in Excel using work balancing and process capability principles.",
+    "Designed custom tooling for the component, applying design-for-manufacturing principles.",
+    "Reverse-engineered the undocumented tooling, producing CAD models and engineering drawings so it can be remanufactured."
+   ],
+   "r": "Failure rates and operation time each fell by more than 15%, the operation became safer, and weekly throughput rose from 30 to 50+ units.",
+   "stats": [
+    {
+     "v": "30 → 50+",
+     "l": "Units per week"
+    },
+    {
+     "v": ">15%",
+     "l": "Lower failure rate"
+    },
+    {
+     "v": ">15%",
+     "l": "Shorter operation time"
+    }
+   ],
+   "img": "",
+   "team": "",
+   "award": ""
+  },
+  {
+   "id": "voxvest",
+   "icon": "vox",
+   "title": "VoxVest",
+   "org": "Rutgers IEEE Build-a-thon",
+   "tag": "Haptic wearable for the deaf-blind community",
+   "when": "April 2026",
+   "award": "1st place, Social Good Challenge (IEEE × RU HART)",
+   "team": "Multidisciplinary team of electrical, computer science and mechanical engineering students",
+   "tools": [
+    "Raspberry Pi",
+    "Computer vision",
+    "Haptics",
+    "SSH and Linux",
+    "Rapid prototyping",
+    "Systems integration"
+   ],
+   "aim": "Give deaf-blind users a wearable way to navigate their surroundings and hold a two-way conversation, built in 24 hours.",
+   "head": "A vest that sees for its wearer and speaks through touch.",
+   "c": "People who are deaf-blind have few affordable tools for getting around independently or communicating in real time. Our team had 24 hours at Rutgers' first IEEE Build-a-thon to build something that worked.",
+   "s": [
+    "Led a multidisciplinary team to build VoxVest, a wearable that uses computer vision and haptics for real-time navigation and two-way Morse code communication.",
+    "Ran the remote development environment over SSH so our software engineer could deploy and run code on the Raspberry Pi.",
+    "Worked around enterprise network security blocks to get a stable connection between the dev environment and the device.",
+    "Served as the main troubleshooter for hardware-software communication, fixing library dependency and extension failures under the deadline.",
+    "Worked with the mechanical and electrical leads to integrate the physical components into a stable, working prototype for the final pitch."
+   ],
+   "r": "A working prototype by the end of the 24 hours, and first place in the Social Good category.",
+   "stats": [
+    {
+     "v": "1st",
+     "l": "Social Good category"
+    },
+    {
+     "v": "24 h",
+     "l": "From idea to working prototype"
+    }
+   ],
+   "img": "",
+   "place": ""
+  },
+  {
+   "id": "torque-gauge",
+   "icon": "gauge",
+   "title": "Precision Torque Gauge",
+   "org": "Tse Research Group, Rutgers",
+   "tag": "Low-cost lab instrument for energetics research",
+   "when": "September 2024 – Present",
+   "tools": [
+    "SOLIDWORKS",
+    "FEA",
+    "Load cell and amplifier",
+    "Microcontroller programming",
+    "Fabrication",
+    "Data acquisition"
+   ],
+   "aim": "Build a precision torque gauge for rate-controlled energetics and nanomaterials research, without paying for a commercial unit.",
+   "head": "A $5 amplifier and parts from around the lab beat a $1,500 instrument.",
+   "c": "The group's rate-controlled energetics and nanomaterials synthesis research needs precise torque measurement. The commercial gauge the design was based on costs about $1,500.",
+   "s": [
+    "Reverse-engineered and redesigned the gauge, then fabricated and programmed it using materials already in the lab and a $5 load cell amplifier.",
+    "Validated components with finite element analysis in SOLIDWORKS to make sure they would hold up under experimental loads.",
+    "Now integrating circuit assemblies to automate data acquisition for the group's research."
+   ],
+   "r": "The finished prototype measured more accurately than the ~$1,500 commercial unit it was based on.",
+   "stats": [
+    {
+     "v": "$5",
+     "l": "Load cell amplifier at the core"
+    },
+    {
+     "v": "~$1,500",
+     "l": "Commercial unit it outperformed"
+    }
+   ],
+   "img": "",
+   "place": "",
+   "team": "",
+   "award": ""
+  },
+  {
+   "id": "schneider",
+   "icon": "hvac",
+   "title": "Hospital HVAC Automation",
+   "org": "Schneider Electric",
+   "tag": "System Application Engineer Intern",
+   "when": "August 2025 – May 2026",
+   "place": "New York City",
+   "tools": [
+    "PLCs",
+    "Building management systems",
+    "VAV and CAV control",
+    "Commissioning",
+    "Troubleshooting"
+   ],
+   "aim": "Automate airflow for a major New York City hospital expansion, where clinical spaces have strict airflow and safety rules.",
+   "head": "About 200 control boxes, five floors, and no room for error on airflow.",
+   "c": "Hospitals regulate airflow tightly because it affects infection control and patient safety. A major New York City hospital expansion needed its HVAC airflow automated and working within those healthcare rules.",
+   "s": [
+    "Commissioned and configured industrial control systems for about 200 control boxes across five floors.",
+    "Built automation for variable air volume (VAV) and constant air volume (CAV) room PLCs to hold precise environmental control in clinical spaces.",
+    "Worked with a three-engineer team to troubleshoot communication and logic errors in the building management system and optimize the PLC control logic.",
+    "Coordinated with electrical contractors and project managers to keep hardware deployment on site moving."
+   ],
+   "r": "Automated HVAC airflow across five floors of the new facility, with better temperature and airflow control, energy efficiency and air quality.",
+   "stats": [
+    {
+     "v": "~200",
+     "l": "Control boxes configured"
+    },
+    {
+     "v": "5",
+     "l": "Hospital floors automated"
+    }
+   ],
+   "img": "",
+   "team": "",
+   "award": ""
+  },
+  {
+   "id": "nozzle",
+   "icon": "nozzle",
+   "title": "Rocket Nozzle Thermal Optimization",
+   "org": "Rutgers University",
+   "tag": "Regenerative cooling, multiphysics CFD",
+   "when": "February 2026 – May 2026",
+   "team": "Team project with Preisha and Scott",
+   "tools": [
+    "Ansys Fluent",
+    "MATLAB",
+    "NIST thermophysical data",
+    "CFD",
+    "Heat transfer"
+   ],
+   "aim": "Find the design window where a regeneratively cooled rocket nozzle keeps its copper wall alive without overloading the turbopump.",
+   "head": "Liquid hydrogen runs through the nozzle wall to keep it from melting. The question is how hard you can push it.",
+   "c": "In a regeneratively cooled nozzle, liquid hydrogen flows through channels in the copper wall before it is burned. The coolant has to pull enough heat out to keep the wall from failing, but forcing more of it through costs pressure the turbopump has to supply. Near its pseudo-critical point, hydrogen's properties change sharply, so simple property models give the wrong answer.",
+   "s": [
+    "Simulated the coupled thermal-hydraulic behavior of the nozzle with a multiphysics approach in Ansys Fluent.",
+    "Built piecewise-linear thermodynamic property tables from NIST data so the model captured the coolant's pseudo-critical transition accurately.",
+    "Processed the large CFD datasets in MATLAB to map temperature, pressure and enthalpy gradients along the nozzle."
+   ],
+   "r": "Defined the optimal design window that prevents copper wall failure while keeping turbopump pressure loads manageable.",
+   "img": "",
+   "place": "",
+   "award": "",
+   "stats": []
+  },
+  {
+   "id": "cubesat",
+   "icon": "sat",
+   "title": "CubeSat Thermal Model",
+   "org": "Space Technology Association at Rutgers",
+   "tag": "Thermal team member, freshman year",
+   "when": "September 2023 – May 2024",
+   "tools": [
+    "Thermal Desktop",
+    "Orbital thermal analysis",
+    "Hot and cold case analysis"
+   ],
+   "aim": "Make sure every component on the club's CubeSat stays within its temperature limits for the whole orbit.",
+   "head": "Mapping the hottest and coldest moments of a satellite's orbit.",
+   "c": "A CubeSat swings between direct sunlight and Earth's shadow every orbit, and every component has to survive both extremes. I was one of the few team members trained in Thermal Desktop.",
+   "s": [
+    "Built simulations in Thermal Desktop from the orbit parameters, material thermal properties and heat node locations.",
+    "Generated hot-case and cold-case thermal maps across the satellite."
+   ],
+   "r": "Verified that components would survive throughout the orbit, and the results helped the team choose the liquid for the satellite's cooling system.",
+   "img": "",
+   "place": "",
+   "team": "",
+   "award": "",
+   "stats": []
+  },
+  {
+   "id": "dhs",
+   "icon": "curve",
+   "title": "Curve Fitting for Security Testing",
+   "org": "U.S. DHS Transportation Security Lab",
+   "tag": "Mechanical Engineering Research Intern (ORISE)",
+   "when": "May 2025 – August 2025",
+   "place": "Atlantic City, NJ",
+   "tools": [
+    "Python",
+    "NumPy and SciPy",
+    "Curve fitting",
+    "Data analysis",
+    "Technical presentation"
+   ],
+   "aim": "Improve how the lab models its mechanical engineering test data.",
+   "head": "A better fit, and a lab that kept using it.",
+   "c": "The Transportation Security Lab models mechanical engineering test data as part of its research, and the accuracy of those models affects the conclusions drawn from testing.",
+   "s": [
+    "Developed Python-based curve fitting and data analysis methods for the lab's mechanical engineering data.",
+    "Presented the findings to about 30 federal officials."
+   ],
+   "r": "Model accuracy improved by 3%, and the lab adopted the methodology for its ongoing testing.",
+   "stats": [
+    {
+     "v": "3%",
+     "l": "More accurate models"
+    },
+    {
+     "v": "~30",
+     "l": "Federal officials briefed"
+    }
+   ],
+   "img": "",
+   "team": "",
+   "award": ""
+  },
+  {
+   "id": "sorter",
+   "icon": "sort",
+   "title": "Automatic Recycling Sorter",
+   "org": "Intro to Mechatronics, Rutgers",
+   "tag": "Arduino-controlled sorting machine",
+   "when": "February 2025 – May 2025",
+   "team": "Five-person team",
+   "tools": [
+    "Arduino Mega",
+    "C++",
+    "Ultrasonic and inductive sensors",
+    "Linear actuators",
+    "3D printing"
+   ],
+   "aim": "Sort recyclables into metal, organic, and paper or plastic with no one touching them.",
+   "head": "Three bins, two sensors, no human sorting.",
+   "c": "The final project for Intro to Mechatronics: build a fully autonomous system that classifies recyclables and sorts them into three categories.",
+   "s": [
+    "Programmed an Arduino Mega in C++ to process sensor data and drive the sorting actions.",
+    "Used ultrasonic and inductive sensors to identify items and linear actuators to route them.",
+    "Worked with the team to design and 3D print custom components, taking the project from concept through testing."
+   ],
+   "r": "A working autonomous sorter that identified and separated recyclables into three categories in testing.",
+   "img": "",
+   "place": "",
+   "award": "",
+   "stats": []
+  },
+  {
+   "id": "knee-brace",
+   "icon": "knee",
+   "title": "Mechanical Unloader Knee Brace",
+   "org": "Rutgers University",
+   "tag": "Spring-cam assist mechanism",
+   "when": "September 2025 – December 2025",
+   "team": "Seven-person team",
+   "tools": [
+    "Onshape",
+    "SOLIDWORKS",
+    "SOLIDWORKS Simulation",
+    "Material selection"
+   ],
+   "aim": "Add mechanical assistance to a standard knee brace to take load off the user's knee.",
+   "head": "A spring, a cam and a tension member on an ordinary brace.",
+   "c": "A typical knee brace supports the joint but doesn't actively help the user. The team set out to add a spring-cam-tension member system that mechanically assists the knee.",
+   "s": [
+    "Designed the parts in Onshape so the team could collaborate, then assembled them in SOLIDWORKS.",
+    "Simulated the loads on the brace in SOLIDWORKS Simulation.",
+    "Researched and selected materials to balance strength, weight and cost."
+   ],
+   "r": "A complete assist-mechanism design, checked under load, with materials chosen for strength at low weight and cost.",
+   "img": "",
+   "place": "",
+   "award": "",
+   "stats": []
+  },
+  {
+   "id": "wye-valve",
+   "icon": "wye",
+   "title": "Gated Wye Valve",
+   "org": "Computer-Aided Design, Rutgers",
+   "tag": "Firefighting hose valve",
+   "when": "September 2024 – December 2024",
+   "team": "Six-person team",
+   "tools": [
+    "SOLIDWORKS",
+    "Assemblies",
+    "Teamwork"
+   ],
+   "aim": "Design a valve that gets water to firefighters faster.",
+   "head": "Faster, more secure hose connections for firefighting.",
+   "c": "A gated wye valve splits one hose line into two. Threaded connections take time to couple, which matters on a fire ground.",
+   "s": [
+    "Designed the gated wye valve in SOLIDWORKS.",
+    "Integrated Storz connectors, which couple faster and more securely than threaded fittings.",
+    "Helped the team plan the design and manage deadlines."
+   ],
+   "r": "A fully functional CAD model of a valve built for quicker, more secure hose line connections.",
+   "img": "",
+   "place": "",
+   "award": "",
+   "stats": []
+  }
+ ]
+}</script>
 <script>
 {
-const S={
-nozzle:'<svg viewBox="0 0 100 100"><path d="M18 34h22q8 0 12 8 4 7 8 7 8 0 22-20v42q-14-20-22-20-4 0-8 7-4 8-12 8H18z" fill="#c8743a"/><path d="M18 40h20q8 0 12 8 3 4 10 4 8 0 20-14v24q-12-14-20-14-7 0-10 4-4 8-12 8H18z" fill="#ffc46b"/><g fill="#7fc8ff"><rect x="22" y="36" width="6" height="2" rx="1"/><rect x="32" y="36" width="6" height="2" rx="1"/><rect x="22" y="62" width="6" height="2" rx="1"/><rect x="32" y="62" width="6" height="2" rx="1"/></g></svg>',
-vox:'<svg viewBox="0 0 100 100"><path d="M34 14l-14 8v62h60V22l-14-8-8 10H42z" fill="#d8f3fb"/><path d="M42 24h16l-8 18z" fill="#bbb"/><g fill="#ffcf5a"><circle cx="32" cy="50" r="4"/><circle cx="32" cy="64" r="4"/><circle cx="68" cy="50" r="4"/><circle cx="68" cy="64" r="4"/><circle cx="50" cy="58" r="4"/></g><rect x="44" y="70" width="12" height="8" rx="2" fill="#7fc8ff"/></svg>',
-gauge:'<svg viewBox="0 0 100 100"><rect x="14" y="62" width="72" height="18" rx="3" fill="#3b4a58"/><circle cx="50" cy="44" r="28" fill="#0b1420" stroke="#d8f3fb" stroke-width="5"/><g stroke="#d8f3fb" stroke-width="2"><path d="M30 44h5M65 44h5M50 24v5M36 30l3 3M64 30l-3 3"/></g><path d="M50 44l14-12" stroke="#c8743a" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="44" r="4" fill="#d8f3fb"/><rect x="62" y="66" width="16" height="10" rx="1" fill="#2f7a4a"/></svg>',
-tool:'<svg viewBox="0 0 100 100"><rect x="14" y="66" width="72" height="12" rx="2" fill="#3b4a58"/><rect x="22" y="38" width="20" height="28" fill="#8d96a0"/><rect x="58" y="38" width="20" height="28" fill="#8d96a0"/><rect x="38" y="48" width="24" height="12" fill="#e2a04a"/><rect x="46" y="18" width="8" height="30" fill="#5a6470"/><rect x="38" y="14" width="24" height="8" rx="2" fill="#d8f3fb"/><g fill="#d8f3fb"><circle cx="26" cy="72" r="2.5"/><circle cx="74" cy="72" r="2.5"/></g></svg>',
-hvac:'<svg viewBox="0 0 100 100"><rect x="10" y="30" width="56" height="26" fill="#a9b1b9"/><path d="M66 30h12v26H66z" fill="#8d96a0"/><path d="M38 33v20" stroke="#d8f3fb" stroke-width="3"/><path d="M30 36l16 14" stroke="#d8f3fb" stroke-width="2"/><rect x="50" y="62" width="34" height="24" rx="2" fill="#d8f3fb"/><g fill="#5fd18a"><circle cx="58" cy="70" r="2.5"/><circle cx="66" cy="70" r="2.5"/></g><rect x="56" y="76" width="22" height="4" fill="#7fc8ff"/><g stroke="#7fc8ff" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M14 20q6-4 12 0t12 0"/><path d="M42 20q6-4 12 0t12 0"/></g></svg>',
-sat:'<svg viewBox="0 0 100 100"><rect x="6" y="40" width="24" height="20" fill="#2c4a9a"/><rect x="70" y="40" width="24" height="20" fill="#2c4a9a"/><g stroke="#7fa3ff" stroke-width="1"><path d="M14 40v20M22 40v20M78 40v20M86 40v20"/></g><rect x="34" y="30" width="32" height="40" fill="#d8d8d4" stroke="#d8f3fb" stroke-width="3"/><rect x="34" y="30" width="32" height="10" fill="#c8743a"/><rect x="34" y="60" width="32" height="10" fill="#3b82c4"/><path d="M30 50h4M66 50h4" stroke="#d8f3fb" stroke-width="3"/></svg>',
-curve:'<svg viewBox="0 0 100 100"><path d="M16 14v70h72" stroke="#d8f3fb" stroke-width="4" fill="none"/><path d="M18 78q22-4 34-26t34-38" stroke="#5fe3ff" stroke-width="4" fill="none"/><g fill="#c8743a"><circle cx="26" cy="74" r="3.5"/><circle cx="36" cy="72" r="3.5"/><circle cx="44" cy="62" r="3.5"/><circle cx="52" cy="50" r="3.5"/><circle cx="60" cy="40" r="3.5"/><circle cx="70" cy="28" r="3.5"/><circle cx="80" cy="22" r="3.5"/></g></svg>',
-sort:'<svg viewBox="0 0 100 100"><rect x="10" y="20" width="80" height="10" rx="2" fill="#3b4a58"/><rect x="40" y="10" width="14" height="10" fill="#e2a04a"/><path d="M14 46h20l-3 34H17z" fill="#8d96a0"/><path d="M40 46h20l-3 34H43z" fill="#5c9a5a"/><path d="M66 46h20l-3 34H69z" fill="#3b82c4"/><path d="M47 30v12" stroke="#d8f3fb" stroke-width="3"/></svg>',
-knee:'<svg viewBox="0 0 100 100"><path d="M38 8l4 38M62 8l-4 38M42 54l-4 38M58 54l4 38" stroke="#3b4a58" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="13" fill="#c8743a"/><circle cx="50" cy="50" r="5" fill="#d8f3fb"/><path d="M66 22q10 14 0 28" stroke="#7fc8ff" stroke-width="3" fill="none"/><rect x="30" y="24" width="40" height="7" rx="3" fill="#4f5d6a"/><rect x="30" y="70" width="40" height="7" rx="3" fill="#4f5d6a"/></svg>',
-wye:'<svg viewBox="0 0 100 100"><path d="M42 90V58L20 22M58 90V58l22-36" stroke="#c9341f" stroke-width="14" fill="none" stroke-linejoin="round"/><rect x="32" y="82" width="36" height="10" rx="2" fill="#c0a050"/><rect x="10" y="12" width="22" height="10" rx="2" fill="#c0a050" transform="rotate(-32 21 17)"/><rect x="68" y="12" width="22" height="10" rx="2" fill="#c0a050" transform="rotate(32 79 17)"/></svg>'
-};
-
-const P=[
-{id:'abb',icon:'tool',title:'Production Tooling Redesign',org:'ABB',tag:'Manufacturing Engineering Intern',when:'May 2026 – August 2026',place:'Hackettstown, NJ',tools:['Design for manufacturing','CAD','Engineering drawings','Excel','Work balancing','Process capability'],
-aim:'Help a growing production line make more units, more safely, with fewer failures.',
-head:'New tooling took weekly output from 30 units to more than 50.',
-c:'A component on a growing production line was holding output back: the operation took too long, failure rates were high, and the process needed to be safer for operators. Some critical tooling on the line also had no original documentation, so it couldn\'t be remade if it wore out.',
-s:['Gathered and analyzed line data in Excel using work balancing and process capability principles.','Designed custom tooling for the component, applying design-for-manufacturing principles.','Reverse-engineered the undocumented tooling, producing CAD models and engineering drawings so it can be remanufactured.'],
-r:'Failure rates and operation time each fell by more than 15%, the operation became safer, and weekly throughput rose from 30 to 50+ units.',stats:[['30 → 50+','Units per week'],['>15%','Lower failure rate'],['>15%','Shorter operation time']]},
-{id:'voxvest',icon:'vox',title:'VoxVest',org:'Rutgers IEEE Build-a-thon',tag:'Haptic wearable for the deaf-blind community',when:'April 2026',award:'1st place, Social Good Challenge (IEEE × RU HART)',team:'Multidisciplinary team of electrical, computer science and mechanical engineering students',tools:['Raspberry Pi','Computer vision','Haptics','SSH and Linux','Rapid prototyping','Systems integration'],
-aim:'Give deaf-blind users a wearable way to navigate their surroundings and hold a two-way conversation, built in 24 hours.',
-head:'A vest that sees for its wearer and speaks through touch.',
-c:'People who are deaf-blind have few affordable tools for getting around independently or communicating in real time. Our team had 24 hours at Rutgers\' first IEEE Build-a-thon to build something that worked.',
-s:['Led a multidisciplinary team to build VoxVest, a wearable that uses computer vision and haptics for real-time navigation and two-way Morse code communication.','Ran the remote development environment over SSH so our software engineer could deploy and run code on the Raspberry Pi.','Worked around enterprise network security blocks to get a stable connection between the dev environment and the device.','Served as the main troubleshooter for hardware-software communication, fixing library dependency and extension failures under the deadline.','Worked with the mechanical and electrical leads to integrate the physical components into a stable, working prototype for the final pitch.'],
-r:'A working prototype by the end of the 24 hours, and first place in the Social Good category.',stats:[['1st','Social Good category'],['24 h','From idea to working prototype']]},
-{id:'torque-gauge',icon:'gauge',title:'Precision Torque Gauge',org:'Tse Research Group, Rutgers',tag:'Low-cost lab instrument for energetics research',when:'September 2024 – Present',tools:['SOLIDWORKS','FEA','Load cell and amplifier','Microcontroller programming','Fabrication','Data acquisition'],
-aim:'Build a precision torque gauge for rate-controlled energetics and nanomaterials research, without paying for a commercial unit.',
-head:'A $5 amplifier and parts from around the lab beat a $1,500 instrument.',
-c:'The group\'s rate-controlled energetics and nanomaterials synthesis research needs precise torque measurement. The commercial gauge the design was based on costs about $1,500.',
-s:['Reverse-engineered and redesigned the gauge, then fabricated and programmed it using materials already in the lab and a $5 load cell amplifier.','Validated components with finite element analysis in SOLIDWORKS to make sure they would hold up under experimental loads.','Now integrating circuit assemblies to automate data acquisition for the group\'s research.'],
-r:'The finished prototype measured more accurately than the ~$1,500 commercial unit it was based on.',stats:[['$5','Load cell amplifier at the core'],['~$1,500','Commercial unit it outperformed']]},
-{id:'schneider',icon:'hvac',title:'Hospital HVAC Automation',org:'Schneider Electric',tag:'System Application Engineer Intern',when:'August 2025 – May 2026',place:'New York City',tools:['PLCs','Building management systems','VAV and CAV control','Commissioning','Troubleshooting'],
-aim:'Automate airflow for a major New York City hospital expansion, where clinical spaces have strict airflow and safety rules.',
-head:'About 200 control boxes, five floors, and no room for error on airflow.',
-c:'Hospitals regulate airflow tightly because it affects infection control and patient safety. A major New York City hospital expansion needed its HVAC airflow automated and working within those healthcare rules.',
-s:['Commissioned and configured industrial control systems for about 200 control boxes across five floors.','Built automation for variable air volume (VAV) and constant air volume (CAV) room PLCs to hold precise environmental control in clinical spaces.','Worked with a three-engineer team to troubleshoot communication and logic errors in the building management system and optimize the PLC control logic.','Coordinated with electrical contractors and project managers to keep hardware deployment on site moving.'],
-r:'Automated HVAC airflow across five floors of the new facility, with better temperature and airflow control, energy efficiency and air quality.',stats:[['~200','Control boxes configured'],['5','Hospital floors automated']]},
-{id:'nozzle',icon:'nozzle',title:'Rocket Nozzle Thermal Optimization',org:'Rutgers University',tag:'Regenerative cooling, multiphysics CFD',when:'February 2026 – May 2026',team:'Team project with Preisha and Scott',tools:['Ansys Fluent','MATLAB','NIST thermophysical data','CFD','Heat transfer'],
-aim:'Find the design window where a regeneratively cooled rocket nozzle keeps its copper wall alive without overloading the turbopump.',
-head:'Liquid hydrogen runs through the nozzle wall to keep it from melting. The question is how hard you can push it.',
-c:'In a regeneratively cooled nozzle, liquid hydrogen flows through channels in the copper wall before it is burned. The coolant has to pull enough heat out to keep the wall from failing, but forcing more of it through costs pressure the turbopump has to supply. Near its pseudo-critical point, hydrogen\'s properties change sharply, so simple property models give the wrong answer.',
-s:['Simulated the coupled thermal-hydraulic behavior of the nozzle with a multiphysics approach in Ansys Fluent.','Built piecewise-linear thermodynamic property tables from NIST data so the model captured the coolant\'s pseudo-critical transition accurately.','Processed the large CFD datasets in MATLAB to map temperature, pressure and enthalpy gradients along the nozzle.'],
-r:'Defined the optimal design window that prevents copper wall failure while keeping turbopump pressure loads manageable.'},
-{id:'cubesat',icon:'sat',title:'CubeSat Thermal Model',org:'Space Technology Association at Rutgers',tag:'Thermal team member, freshman year',when:'September 2023 – May 2024',tools:['Thermal Desktop','Orbital thermal analysis','Hot and cold case analysis'],
-aim:'Make sure every component on the club\'s CubeSat stays within its temperature limits for the whole orbit.',
-head:'Mapping the hottest and coldest moments of a satellite\'s orbit.',
-c:'A CubeSat swings between direct sunlight and Earth\'s shadow every orbit, and every component has to survive both extremes. I was one of the few team members trained in Thermal Desktop.',
-s:['Built simulations in Thermal Desktop from the orbit parameters, material thermal properties and heat node locations.','Generated hot-case and cold-case thermal maps across the satellite.'],
-r:'Verified that components would survive throughout the orbit, and the results helped the team choose the liquid for the satellite\'s cooling system.'},
-{id:'dhs',icon:'curve',title:'Curve Fitting for Security Testing',org:'U.S. DHS Transportation Security Lab',tag:'Mechanical Engineering Research Intern (ORISE)',when:'May 2025 – August 2025',place:'Atlantic City, NJ',tools:['Python','NumPy and SciPy','Curve fitting','Data analysis','Technical presentation'],
-aim:'Improve how the lab models its mechanical engineering test data.',
-head:'A better fit, and a lab that kept using it.',
-c:'The Transportation Security Lab models mechanical engineering test data as part of its research, and the accuracy of those models affects the conclusions drawn from testing.',
-s:['Developed Python-based curve fitting and data analysis methods for the lab\'s mechanical engineering data.','Presented the findings to about 30 federal officials.'],
-r:'Model accuracy improved by 3%, and the lab adopted the methodology for its ongoing testing.',stats:[['3%','More accurate models'],['~30','Federal officials briefed']]},
-{id:'sorter',icon:'sort',title:'Automatic Recycling Sorter',org:'Intro to Mechatronics, Rutgers',tag:'Arduino-controlled sorting machine',when:'February 2025 – May 2025',team:'Five-person team',tools:['Arduino Mega','C++','Ultrasonic and inductive sensors','Linear actuators','3D printing'],
-aim:'Sort recyclables into metal, organic, and paper or plastic with no one touching them.',
-head:'Three bins, two sensors, no human sorting.',
-c:'The final project for Intro to Mechatronics: build a fully autonomous system that classifies recyclables and sorts them into three categories.',
-s:['Programmed an Arduino Mega in C++ to process sensor data and drive the sorting actions.','Used ultrasonic and inductive sensors to identify items and linear actuators to route them.','Worked with the team to design and 3D print custom components, taking the project from concept through testing.'],
-r:'A working autonomous sorter that identified and separated recyclables into three categories in testing.'},
-{id:'knee-brace',icon:'knee',title:'Mechanical Unloader Knee Brace',org:'Rutgers University',tag:'Spring-cam assist mechanism',when:'September 2025 – December 2025',team:'Seven-person team',tools:['Onshape','SOLIDWORKS','SOLIDWORKS Simulation','Material selection'],
-aim:'Add mechanical assistance to a standard knee brace to take load off the user\'s knee.',
-head:'A spring, a cam and a tension member on an ordinary brace.',
-c:'A typical knee brace supports the joint but doesn\'t actively help the user. The team set out to add a spring-cam-tension member system that mechanically assists the knee.',
-s:['Designed the parts in Onshape so the team could collaborate, then assembled them in SOLIDWORKS.','Simulated the loads on the brace in SOLIDWORKS Simulation.','Researched and selected materials to balance strength, weight and cost.'],
-r:'A complete assist-mechanism design, checked under load, with materials chosen for strength at low weight and cost.'},
-{id:'wye-valve',icon:'wye',title:'Gated Wye Valve',org:'Computer-Aided Design, Rutgers',tag:'Firefighting hose valve',when:'September 2024 – December 2024',team:'Six-person team',tools:['SOLIDWORKS','Assemblies','Teamwork'],
-aim:'Design a valve that gets water to firefighters faster.',
-head:'Faster, more secure hose connections for firefighting.',
-c:'A gated wye valve splits one hose line into two. Threaded connections take time to couple, which matters on a fire ground.',
-s:['Designed the gated wye valve in SOLIDWORKS.','Integrated Storz connectors, which couple faster and more securely than threaded fittings.','Helped the team plan the design and manage deadlines.'],
-r:'A fully functional CAD model of a valve built for quicker, more secure hose line connections.'}
-];
-
-const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-const card=(id,n)=>{const p=byId[id];return `<a class="card" href="#${p.id}"><div class="disc"><svg class="ret" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle class="spin" cx="50" cy="50" r="44"/><path d="M50 0v6M50 94v6M0 50h6M94 50h6"/></svg>${S[p.icon]}</div><h3>${p.title}</h3><div class="org">${p.org}</div><div class="tag">${p.tag}</div></a>`};
-document.getElementById('featured').innerHTML=['abb','voxvest','torque-gauge','schneider','dhs','nozzle'].map(card).join('');
-document.getElementById('more').innerHTML=['cubesat','sorter','knee-brace','wye-valve'].map(card).join('');
-
-const XP=[
-['abb','ABB','Manufacturing Engineering Intern','Raised weekly throughput from 30 to 50+ units with new production tooling','May – Aug 2026'],
-['schneider','Schneider Electric','System Application Engineer Intern','Automated HVAC airflow with ~200 control boxes in a NYC hospital','Aug 2025 – May 2026'],
-['dhs','U.S. DHS Transportation Security Lab','Mechanical Engineering Research Intern (ORISE)','Built a curve-fitting method the lab adopted for ongoing testing','May – Aug 2025'],
-['torque-gauge','Tse Research Group, Rutgers','Undergraduate Researcher','Built a torque gauge that outperformed a ~$1,500 commercial unit','Sep 2024 – Present']
-];
-document.getElementById('xp').innerHTML=XP.map(x=>`<a href="#${x[0]}"><div><div class="co">${x[1]}</div><div class="role">${x[2]}</div></div><div class="win">${x[3]}</div><div class="when">${x[4]}</div></a>`).join('');
-
-
-const RET='<svg class="ret" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle class="spin" cx="50" cy="50" r="44"/><path d="M50 0v6M50 94v6M0 50h6M94 50h6"/></svg>';
+const S={"nozzle":"<svg viewBox=\"0 0 100 100\"><path d=\"M18 34h22q8 0 12 8 4 7 8 7 8 0 22-20v42q-14-20-22-20-4 0-8 7-4 8-12 8H18z\" fill=\"#c8743a\"/><path d=\"M18 40h20q8 0 12 8 3 4 10 4 8 0 20-14v24q-12-14-20-14-7 0-10 4-4 8-12 8H18z\" fill=\"#ffc46b\"/><g fill=\"#7fc8ff\"><rect x=\"22\" y=\"36\" width=\"6\" height=\"2\" rx=\"1\"/><rect x=\"32\" y=\"36\" width=\"6\" height=\"2\" rx=\"1\"/><rect x=\"22\" y=\"62\" width=\"6\" height=\"2\" rx=\"1\"/><rect x=\"32\" y=\"62\" width=\"6\" height=\"2\" rx=\"1\"/></g></svg>","vox":"<svg viewBox=\"0 0 100 100\"><path d=\"M34 14l-14 8v62h60V22l-14-8-8 10H42z\" fill=\"#d8f3fb\"/><path d=\"M42 24h16l-8 18z\" fill=\"#bbb\"/><g fill=\"#ffcf5a\"><circle cx=\"32\" cy=\"50\" r=\"4\"/><circle cx=\"32\" cy=\"64\" r=\"4\"/><circle cx=\"68\" cy=\"50\" r=\"4\"/><circle cx=\"68\" cy=\"64\" r=\"4\"/><circle cx=\"50\" cy=\"58\" r=\"4\"/></g><rect x=\"44\" y=\"70\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#7fc8ff\"/></svg>","gauge":"<svg viewBox=\"0 0 100 100\"><rect x=\"14\" y=\"62\" width=\"72\" height=\"18\" rx=\"3\" fill=\"#3b4a58\"/><circle cx=\"50\" cy=\"44\" r=\"28\" fill=\"#0b1420\" stroke=\"#d8f3fb\" stroke-width=\"5\"/><g stroke=\"#d8f3fb\" stroke-width=\"2\"><path d=\"M30 44h5M65 44h5M50 24v5M36 30l3 3M64 30l-3 3\"/></g><path d=\"M50 44l14-12\" stroke=\"#c8743a\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"44\" r=\"4\" fill=\"#d8f3fb\"/><rect x=\"62\" y=\"66\" width=\"16\" height=\"10\" rx=\"1\" fill=\"#2f7a4a\"/></svg>","tool":"<svg viewBox=\"0 0 100 100\"><rect x=\"14\" y=\"66\" width=\"72\" height=\"12\" rx=\"2\" fill=\"#3b4a58\"/><rect x=\"22\" y=\"38\" width=\"20\" height=\"28\" fill=\"#8d96a0\"/><rect x=\"58\" y=\"38\" width=\"20\" height=\"28\" fill=\"#8d96a0\"/><rect x=\"38\" y=\"48\" width=\"24\" height=\"12\" fill=\"#e2a04a\"/><rect x=\"46\" y=\"18\" width=\"8\" height=\"30\" fill=\"#5a6470\"/><rect x=\"38\" y=\"14\" width=\"24\" height=\"8\" rx=\"2\" fill=\"#d8f3fb\"/><g fill=\"#d8f3fb\"><circle cx=\"26\" cy=\"72\" r=\"2.5\"/><circle cx=\"74\" cy=\"72\" r=\"2.5\"/></g></svg>","hvac":"<svg viewBox=\"0 0 100 100\"><rect x=\"10\" y=\"30\" width=\"56\" height=\"26\" fill=\"#a9b1b9\"/><path d=\"M66 30h12v26H66z\" fill=\"#8d96a0\"/><path d=\"M38 33v20\" stroke=\"#d8f3fb\" stroke-width=\"3\"/><path d=\"M30 36l16 14\" stroke=\"#d8f3fb\" stroke-width=\"2\"/><rect x=\"50\" y=\"62\" width=\"34\" height=\"24\" rx=\"2\" fill=\"#d8f3fb\"/><g fill=\"#5fd18a\"><circle cx=\"58\" cy=\"70\" r=\"2.5\"/><circle cx=\"66\" cy=\"70\" r=\"2.5\"/></g><rect x=\"56\" y=\"76\" width=\"22\" height=\"4\" fill=\"#7fc8ff\"/><g stroke=\"#7fc8ff\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M14 20q6-4 12 0t12 0\"/><path d=\"M42 20q6-4 12 0t12 0\"/></g></svg>","sat":"<svg viewBox=\"0 0 100 100\"><rect x=\"6\" y=\"40\" width=\"24\" height=\"20\" fill=\"#2c4a9a\"/><rect x=\"70\" y=\"40\" width=\"24\" height=\"20\" fill=\"#2c4a9a\"/><g stroke=\"#7fa3ff\" stroke-width=\"1\"><path d=\"M14 40v20M22 40v20M78 40v20M86 40v20\"/></g><rect x=\"34\" y=\"30\" width=\"32\" height=\"40\" fill=\"#d8d8d4\" stroke=\"#d8f3fb\" stroke-width=\"3\"/><rect x=\"34\" y=\"30\" width=\"32\" height=\"10\" fill=\"#c8743a\"/><rect x=\"34\" y=\"60\" width=\"32\" height=\"10\" fill=\"#3b82c4\"/><path d=\"M30 50h4M66 50h4\" stroke=\"#d8f3fb\" stroke-width=\"3\"/></svg>","curve":"<svg viewBox=\"0 0 100 100\"><path d=\"M16 14v70h72\" stroke=\"#d8f3fb\" stroke-width=\"4\" fill=\"none\"/><path d=\"M18 78q22-4 34-26t34-38\" stroke=\"#5fe3ff\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#c8743a\"><circle cx=\"26\" cy=\"74\" r=\"3.5\"/><circle cx=\"36\" cy=\"72\" r=\"3.5\"/><circle cx=\"44\" cy=\"62\" r=\"3.5\"/><circle cx=\"52\" cy=\"50\" r=\"3.5\"/><circle cx=\"60\" cy=\"40\" r=\"3.5\"/><circle cx=\"70\" cy=\"28\" r=\"3.5\"/><circle cx=\"80\" cy=\"22\" r=\"3.5\"/></g></svg>","sort":"<svg viewBox=\"0 0 100 100\"><rect x=\"10\" y=\"20\" width=\"80\" height=\"10\" rx=\"2\" fill=\"#3b4a58\"/><rect x=\"40\" y=\"10\" width=\"14\" height=\"10\" fill=\"#e2a04a\"/><path d=\"M14 46h20l-3 34H17z\" fill=\"#8d96a0\"/><path d=\"M40 46h20l-3 34H43z\" fill=\"#5c9a5a\"/><path d=\"M66 46h20l-3 34H69z\" fill=\"#3b82c4\"/><path d=\"M47 30v12\" stroke=\"#d8f3fb\" stroke-width=\"3\"/></svg>","knee":"<svg viewBox=\"0 0 100 100\"><path d=\"M38 8l4 38M62 8l-4 38M42 54l-4 38M58 54l4 38\" stroke=\"#3b4a58\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"13\" fill=\"#c8743a\"/><circle cx=\"50\" cy=\"50\" r=\"5\" fill=\"#d8f3fb\"/><path d=\"M66 22q10 14 0 28\" stroke=\"#7fc8ff\" stroke-width=\"3\" fill=\"none\"/><rect x=\"30\" y=\"24\" width=\"40\" height=\"7\" rx=\"3\" fill=\"#4f5d6a\"/><rect x=\"30\" y=\"70\" width=\"40\" height=\"7\" rx=\"3\" fill=\"#4f5d6a\"/></svg>","wye":"<svg viewBox=\"0 0 100 100\"><path d=\"M42 90V58L20 22M58 90V58l22-36\" stroke=\"#c9341f\" stroke-width=\"14\" fill=\"none\" stroke-linejoin=\"round\"/><rect x=\"32\" y=\"82\" width=\"36\" height=\"10\" rx=\"2\" fill=\"#c0a050\"/><rect x=\"10\" y=\"12\" width=\"22\" height=\"10\" rx=\"2\" fill=\"#c0a050\" transform=\"rotate(-32 21 17)\"/><rect x=\"68\" y=\"12\" width=\"22\" height=\"10\" rx=\"2\" fill=\"#c0a050\" transform=\"rotate(32 79 17)\"/></svg>"};
+const DI=[{"c": "#ffd84a", "svg": "<svg viewBox=\"0 0 54 54\" aria-hidden=\"true\"><path d=\"M30 3 10 31h14l-4 20 24-30H29z\" fill=\"none\" stroke=\"#ffd84a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></svg>"}, {"c": "#5fe3ff", "svg": "<svg viewBox=\"0 0 54 54\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#5fe3ff\" stroke-width=\"2.5\"><circle cx=\"27\" cy=\"27\" r=\"7\"/><ellipse cx=\"27\" cy=\"27\" rx=\"24\" ry=\"9\" transform=\"rotate(-25 27 27)\"/></g><circle cx=\"47\" cy=\"17\" r=\"3\" fill=\"#ff6a2b\"/></svg>"}, {"c": "#ff6a2b", "svg": "<svg viewBox=\"0 0 54 54\" aria-hidden=\"true\"><path d=\"M27 46S7 34 7 19a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 15-20 27-20 27z\" fill=\"none\" stroke=\"#ff6a2b\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M14 24h7l3-6 5 12 3-6h8\" fill=\"none\" stroke=\"#ff6a2b\" stroke-width=\"2\"/></svg>"}];
+let C=JSON.parse(document.getElementById('content-default').textContent);
 const home=document.getElementById('home-view'),pv=document.getElementById('proj-view');
-const page=p=>{
- const i=P.indexOf(p),nx=P[(i+1)%P.length],pr=P[(i-1+P.length)%P.length];
- const meta=[p.when,p.place,p.team].filter(Boolean).join(' · ');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- helpers ---------- */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>esc(v).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const get=k=>k.split('.').reduce((o,x)=>o?.[x],C);
+const set=(k,v)=>{const a=k.split('.'),l=a.pop();a.reduce((o,x)=>o[x],C)[l]=v};
+let ED=false;const preview={};
+/* T: a text field. In edit mode it becomes an editable box bound to its path in C. */
+const T=(k,tag='span',cls='',ph='')=>{const v=get(k);
+ if(ED)return `<${tag}${cls?` class="${cls}"`:''} data-k="${k}" data-ph="${esc(ph||'Type here')}" contenteditable="plaintext-only" spellcheck="true">${esc(v)}</${tag}>`;
+ return `<${tag}${cls?` class="${cls}"`:''}>${fmt(v)}</${tag}>`};
+const ADD=(k,label,tpl)=>ED?`<button type="button" class="add" data-add="${k}" data-tpl='${esc(JSON.stringify(tpl))}'>+ ${label}</button>`:'';
+const src=p=>esc(preview[p]||p);
+const IMGB=(k,has)=>ED?`<span class="imgctl"><button type="button" data-img="${k}">${has?'Replace photo':'Add photo'}</button>${has?`<button type="button" data-rmimg="${k}">Remove</button>`:''}</span>`:'';
+const byId=id=>C.projects.find(p=>p.id===id);
+const pix=id=>C.projects.findIndex(p=>p.id===id);
+const RET='<svg class="ret" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle class="spin" cx="50" cy="50" r="44"/><path d="M50 0v6M50 94v6M0 50h6M94 50h6"/></svg>';
+const disc=p=>`${RET}${p.img?`<img class="pic" src="${src(p.img)}" alt="${esc(p.title)}">`:S[p.icon]||''}`;
+
+/* ---------- home ---------- */
+const $=id=>document.getElementById(id);
+function renderHome(){
+ const h='hero';
+ $('heroL').innerHTML=`${T(h+'.pre','div','mono pre')}${T(h+'.h1','h1')}${T(h+'.lede','p','lede')}
+  <div class="readout">${C.hero.stats.map((x,i)=>`<div>${T(`${h}.stats.${i}.v`,'b')}${T(`${h}.stats.${i}.l`,'span')}</div>`).join('')}</div>
+  <div class="cta"><a class="btn" href="#home" data-go="work">${T(h+'.cta1')}</a><a class="btn ghost" href="#home" data-go="contact">${T(h+'.cta2')}</a></div>`;
+ $('hud').innerHTML=C.hero.hud.map((x,i)=>`<div>${T(`${h}.hud.${i}.k`)}${T(`${h}.hud.${i}.v`,'b')}</div>`).join('');
+ $('heroLink').href='#'+C.hero.linkTo;$('heroLink').innerHTML=T(h+'.link');
+ const d=C.drives;
+ $('drivesW').innerHTML=`<div class="sec-h">${T('drives.h','h2')}${T('drives.tag','span','mono')}</div>
+  <div class="drv">${d.items.map((x,i)=>`<article style="--c:${DI[i%3].c}">${DI[i%3].svg}${T(`drives.items.${i}.t`,'h3')}${T(`drives.items.${i}.p`,'p')}<a href="#${esc(x.to)}">${T(`drives.items.${i}.link`)}</a></article>`).join('')}</div>`;
+ const w=C.work,card=id=>{const p=byId(id);if(!p)return'';const i=pix(id);
+  return `<a class="card" href="#${esc(p.id)}"><div class="disc">${disc(p)}</div>${T(`projects.${i}.title`,'h3')}${T(`projects.${i}.org`,'div','org')}${T(`projects.${i}.tag`,'div','tag')}</a>`};
+ $('workW').innerHTML=`<div class="sec-h">${T('work.h','h2')}${T('work.tag','span','mono')}</div>
+  <div class="grid" id="featured">${w.featured.map(card).join('')}</div>
+  <div class="sec-h" style="margin-top:clamp(56px,7vw,88px)">${T('work.more','h2','small')}</div>
+  <div class="grid" id="more">${w.others.map(card).join('')}</div>${T('work.note','p','note')}`;
+ $('xpW').innerHTML=`<div class="sec-h">${T('xp.h','h2')}${T('xp.tag','span','mono')}</div>
+  <div class="xp">${C.xp.items.map((x,i)=>`<a href="#${esc(x.to)}"><div>${T(`xp.items.${i}.co`,'div','co')}${T(`xp.items.${i}.role`,'div','role')}</div>${T(`xp.items.${i}.win`,'div','win')}${T(`xp.items.${i}.when`,'div','when')}</a>`).join('')}</div>`;
+ const a=C.about;
+ $('aboutW').innerHTML=`<div class="port brk">${a.photo?`<img src="${src(a.photo)}" alt="${esc(C.site.name)}" width="720" height="900">`:'<span>Photo</span>'}${IMGB('about.photo',!!a.photo)}</div>
+  <div>${T('about.h','h2')}${a.paras.map((x,i)=>T(`about.paras.${i}`,'p','','New paragraph')).join('')}${ADD('about.paras','Add paragraph','')}
+  <div class="sk">${a.skills.map((x,i)=>`<div>${T(`about.skills.${i}.h`,'h3')}${T(`about.skills.${i}.p`,'p')}</div>`).join('')}</div>${ADD('about.skills','Add skill box',{h:'',p:''})}</div>`;
+ const c=C.contact;
+ $('contactW').innerHTML=`<div class="box brk"><div>${T('contact.h','h2')}${T('contact.p','p')}
+   ${ED?`<dl class="edf"><dt>Email address</dt>${T('contact.email','dd')}<dt>LinkedIn link</dt>${T('contact.linkedin','dd')}<dt>Resume file name in your repo</dt>${T('contact.resume','dd')}</dl>`:''}</div>
+  <div class="links"><a class="btn" href="mailto:${esc(c.email)}">Email</a><a class="btn ghost" href="${esc(c.linkedin)}">LinkedIn</a>${c.resume?`<a class="btn ghost" href="${esc(encodeURI(c.resume))}" target="_blank" rel="noopener">Resume (PDF)</a>`:''}</div></div>`;
+ $('brand').textContent=C.site.name;
+ $('foot').innerHTML=T('site.footer');
+}
+
+/* ---------- project page ---------- */
+function page(p){
+ const i=pix(p.id),k=`projects.${i}`,L=C.projects,nx=L[(i+1)%L.length],pr=L[(i-1+L.length)%L.length];
+ const meta=ED?`${T(k+'.when','span','','Dates')} · ${T(k+'.place','span','','Location (optional)')} · ${T(k+'.team','span','','Team (optional)')}`
+  :esc([p.when,p.place,p.team].filter(Boolean).join(' · '));
+ const award=ED?T(k+'.award','div','award','Award (optional)'):p.award?`<div class="award">${fmt(p.award)}</div>`:'';
  return `<section class="band"><div class="wrap">
   <a class="back" href="#home" data-go="work">← All projects</a>
-  <div class="ph" style="margin-top:16px"><div class="disc">${RET}${S[p.icon]}</div><div>
-   <div class="mono">${p.org}</div>
-   <h1 style="margin-top:10px">${p.title}</h1><div class="meta">${p.tag}<br>${meta}</div>
-   ${p.award?`<div class="award">${p.award}</div>`:''}
-   <div class="chips">${p.tools.map(t=>`<span>${t}</span>`).join('')}</div></div></div></div></section>
- <section class="band aim"><div class="mono">Mission</div><p>${p.aim}</p></section>
+  <div class="ph" style="margin-top:16px"><div class="disc">${disc(p)}${IMGB(k+'.img',!!p.img)}</div><div>
+   ${T(k+'.org','div','mono')}
+   <h1 style="margin-top:10px">${ED?T(k+'.title'):esc(p.title)}</h1><div class="meta">${T(k+'.tag')}<br>${meta}</div>
+   ${award}
+   <div class="chips">${p.tools.map((t,j)=>T(`${k}.tools.${j}`,'span','','Skill')).join('')}${ADD(k+'.tools','Add skill','')}</div></div></div></div></section>
+ <section class="band aim"><div class="mono">Mission</div>${T(k+'.aim','p')}</section>
  <section class="band"><div class="wrap">
-  ${p.stats?`<div class="stats">${p.stats.map(s=>`<div class="brk"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`:''}
-  <div class="csr"><h2>${p.head}</h2><div>
-   <details open><summary>Challenge</summary><p>${p.c}</p></details>
-   <details open><summary>Solution</summary><ul>${p.s.map(x=>`<li>${x}</li>`).join('')}</ul></details>
-   <details open><summary>Result</summary><p>${p.r}</p></details>
+  ${p.stats.length||ED?`<div class="stats">${p.stats.map((s,j)=>`<div class="brk">${T(`${k}.stats.${j}.v`,'b','','Number')}${T(`${k}.stats.${j}.l`,'span','','What it measures')}</div>`).join('')}${ADD(k+'.stats','Add stat',{v:'',l:''})}</div>`:''}
+  <div class="csr">${T(k+'.head','h2')}<div>
+   <details open><summary>Challenge</summary>${T(k+'.c','p')}</details>
+   <details open><summary>Solution</summary><ul>${p.s.map((x,j)=>T(`${k}.s.${j}`,'li','','New bullet')).join('')}</ul>${ADD(k+'.s','Add bullet','')}</details>
+   <details open><summary>Result</summary>${T(k+'.r','p')}</details>
   </div></div>
-  <div class="nextp"><a href="#${pr.id}">← ${pr.title}</a><a href="#${nx.id}">${nx.title} →</a></div>
- </div></section>`};
+  <div class="nextp"><a href="#${esc(pr.id)}">← ${esc(pr.title)}</a><a href="#${esc(nx.id)}">${esc(nx.title)} →</a></div>
+ </div></section>`}
 
+/* ---------- routing ---------- */
 let pending=null;
-const route=()=>{
- const h=location.hash.slice(1),p=byId[h];
- if(p){pv.innerHTML=page(p);pv.hidden=false;home.hidden=true;document.title=p.title+' | Andrew Sarraiocco';window.scrollTo(0,0)}
- else{pv.hidden=true;home.hidden=false;document.title='Andrew Sarraiocco Portfolio';
-  const t=pending&&document.getElementById(pending);pending=null;if(t)t.scrollIntoView();else if(h==='home'||!h)window.scrollTo(0,0)}
-};
+function route(scroll=true){
+ const h=location.hash.slice(1),p=byId(h);
+ if(p){pv.innerHTML=page(p);pv.hidden=false;home.hidden=true;document.title=p.title+' | '+C.site.name;if(scroll)window.scrollTo(0,0)}
+ else{renderHome();pv.hidden=true;home.hidden=false;document.title=C.site.name+' Portfolio';
+  const t=pending&&document.getElementById(pending);pending=null;if(t)t.scrollIntoView();else if(scroll&&(h==='home'||!h))window.scrollTo(0,0)}
+}
+const rerender=()=>{const y=scrollY;route(false);scrollTo(0,y)};
 document.addEventListener('click',e=>{
+ if(ED&&e.target.closest('[contenteditable]')){e.preventDefault();return}
  const a=e.target.closest('a[data-go]');if(!a)return;
  e.preventDefault();pending=a.dataset.go;
  if(location.hash==='#home'||!location.hash){route()}else{location.hash='home'}
 });
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>route());
 route();
 
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* visitors: load the saved content file if there is one */
+fetch('content.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&!ED){C=j;rerender()}}).catch(()=>{});
+
+/* ---------- edit mode (only works with your GitHub key) ---------- */
+const hostOwner=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'andrewsarraiocco';
+const REPO=(location.hostname.endsWith('.github.io')&&location.pathname.split('/')[1])||'portfolio';
+const API=`https://api.github.com/repos/${hostOwner}/${REPO}`;
+let TOK='',SHA=null,dirty=false;
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const gh=(path,opt={})=>fetch(API+path,{...opt,headers:{Authorization:'Bearer '+TOK,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});
+const b64=str=>{const u=new TextEncoder().encode(str);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const say=(t,bad)=>{const m=$('edmsg');if(m){m.textContent=t;m.className=bad?'bad':''}};
+
+async function unlock(tok){
+ TOK=tok.trim();const m=$('lockmsg');m.textContent='Checking…';
+ try{
+  const r=await gh('');const j=await r.json();
+  if(!r.ok||!j.permissions?.push)throw new Error(r.status===401?'That key was not accepted.':'That key cannot write to this repository.');
+  const f=await gh('/contents/content.json');
+  if(f.ok){const fj=await f.json();SHA=fj.sha;C=JSON.parse(unb64(fj.content))}else if(f.status!==404)throw new Error('Could not read content.json.');
+  ls.set('pf-gh-token',TOK);$('lock').hidden=true;startEdit();
+ }catch(e){m.textContent=e.message||'Could not reach GitHub.';TOK=''}
+}
+function startEdit(){
+ ED=true;document.documentElement.classList.add('editing');$('edbar').hidden=false;rerender();
+ say(SHA?'Editing. Changes save to your repo.':'Editing. Your first save creates content.json in your repo.');
+}
+const clean=o=>{if(Array.isArray(o))return o.map(clean).filter(x=>!(x===''||(x&&typeof x==='object'&&!Array.isArray(x)&&Object.values(x).every(v=>v===''))));
+ if(o&&typeof o==='object'){for(const k in o)o[k]=clean(o[k]);return o}return typeof o==='string'?o.trim():o};
+async function save(){
+ const b=$('edsave');b.disabled=true;say('Saving…');
+ try{
+  C=clean(C);
+  const r=await gh('/contents/content.json',{method:'PUT',body:JSON.stringify({message:'Update portfolio content',content:b64(JSON.stringify(C,null,1)),...(SHA?{sha:SHA}:{})})});
+  const j=await r.json();
+  if(r.status===409||r.status===422&&/sha/i.test(j.message||''))throw new Error('The file changed on GitHub since you opened it. Reload the page and try again.');
+  if(!r.ok)throw new Error(j.message||'Save failed.');
+  SHA=j.content.sha;dirty=false;rerender();say('Saved. Your live site updates in about a minute.');
+ }catch(e){say(e.message||'Could not reach GitHub.',true)}
+ b.disabled=false;
+}
+const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res({b,u}):rej(),'image/jpeg',.85)};im.onerror=rej;im.src=u});
+let imgKey=null;
+async function upload(f){
+ const k=imgKey;if(!k||!f)return;say('Uploading photo…');
+ try{
+  const {b,u}=await shrink(f);const buf=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=8192)s+=String.fromCharCode(...buf.subarray(i,i+8192));
+  const name='images/'+k.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'-'+Date.now()+'.jpg';
+  const r=await gh('/contents/'+name,{method:'PUT',body:JSON.stringify({message:'Add photo',content:btoa(s)})});
+  if(!r.ok)throw new Error((await r.json()).message||'Upload failed.');
+  preview[name]=u;set(k,name);dirty=true;rerender();say('Photo uploaded. Press Save to put it on the site.');
+ }catch(e){say(e.message||'Could not upload that photo.',true)}
+}
+
+document.addEventListener('input',e=>{const el=e.target.closest('[data-k]');if(!ED||!el)return;set(el.dataset.k,el.innerText.replace(/\n+/g,' ').trim());dirty=true;say('Unsaved changes')});
+document.addEventListener('keydown',e=>{if(ED&&e.key==='Enter'&&e.target.closest('[data-k]')){e.preventDefault();e.target.blur()}
+ if(ED&&(e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();save()}});
+document.addEventListener('paste',e=>{if(!ED||!e.target.closest('[data-k]'))return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\s*\n\s*/g,' '))});
+document.addEventListener('click',e=>{if(!ED)return;
+ const ad=e.target.closest('[data-add]');if(ad){e.preventDefault();get(ad.dataset.add).push(JSON.parse(ad.dataset.tpl));dirty=true;rerender();return}
+ const im=e.target.closest('[data-img]');if(im){e.preventDefault();e.stopPropagation();imgKey=im.dataset.img;$('pick').value='';$('pick').click();return}
+ const rm=e.target.closest('[data-rmimg]');if(rm){e.preventDefault();e.stopPropagation();set(rm.dataset.rmimg,'');dirty=true;rerender();say('Photo removed. Press Save to update the site.')}
+},true);
+$('pick').addEventListener('change',e=>upload(e.target.files[0]));
+$('edsave').addEventListener('click',save);
+$('eddone').addEventListener('click',()=>{if(dirty&&!window.confirm?.('Leave without saving?'))return;location.href=location.pathname+location.hash});
+$('edlock').addEventListener('click',()=>{ls.del('pf-gh-token');location.href=location.pathname+location.hash});
+$('lockform').addEventListener('submit',e=>{e.preventDefault();unlock($('ghtok').value)});
+$('lockx').addEventListener('click',()=>{$('lock').hidden=true});
+addEventListener('beforeunload',e=>{if(ED&&dirty){e.preventDefault();e.returnValue=''}});
+if(new URLSearchParams(location.search).has('edit')){const t=ls.get('pf-gh-token');$('lock').hidden=false;if(t){$('ghtok').value=t;unlock(t)}}
 
 /* starfield, drawn once per resize */
 const sc=document.getElementById('stars');
@@ -468,6 +986,7 @@ const frame=ms=>{
 };
 fit();
 if(still)frame(0);else{const loop=ms=>{if(!home.hidden&&document.visibilityState==='visible')frame(ms);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
 }
 </script>
 </body>
