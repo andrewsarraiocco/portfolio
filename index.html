@@ -34,6 +34,7 @@ img,svg{max-width:100%}
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="grid" aria-hidden="true"></canvas>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px);display:flex;gap:10px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -384,6 +385,13 @@ footer{text-align:left;padding:24px max(5vw,16px)}
  .csr2{grid-template-columns:1fr;grid-template-areas:"c" "s" "r"}
  .nextp{grid-template-columns:1fr}.nextp a:last-child{text-align:left}
 }
+</style>
+<style>
+#grid{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,#5fe3ff,#fff,#5fe3ff,transparent) no-repeat;background-size:35% 100%;background-position:-60% 0;opacity:0;transition:opacity .2s;pointer-events:none}
+.card:hover::before,.card:focus-visible::before{opacity:1;animation:run 1.1s linear infinite}
+.btn:not(.ghost):hover{box-shadow:0 0 0 1px #fff,0 0 24px rgba(95,227,255,.7)}
 </style>
 <script type="application/json" id="content-default">{
  "site": {
@@ -1126,7 +1134,7 @@ const frame=ms=>{
   if(ph<240&&Math.random()>.25){
    const top=proj([0,yp,0],a,t),bot=proj([0,.7,0],a,t);
    const bolt=(x0,y0,x1,y1,d,w)=>{const pts=[[x0,y0],[x1,y1]];for(let k=0;k<5;k++){for(let m=pts.length-1;m>0;m--){const p=pts[m-1],q=pts[m];pts.splice(m,0,[(p[0]+q[0])/2+(Math.random()-.5)*d,(p[1]+q[1])/2+(Math.random()-.5)*d*.4])}d*=.55}
-    cx.lineJoin='round';for(const[lw,c,bl]of[[w*4,'rgba(95,227,255,.25)',18],[w,'#eafcff',8]]){cx.lineWidth=lw;cx.strokeStyle=c;cx.shadowColor='#5fe3ff';cx.shadowBlur=bl;cx.beginPath();pts.forEach((p,k)=>k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.stroke()}return pts};
+    cx.lineJoin='round';for(const[lw,c,bl]of[[w*4,'rgba(170,130,255,.32)',18],[w,'#f3ecff',8]]){cx.lineWidth=lw;cx.strokeStyle=c;cx.shadowColor='#a98bff';cx.shadowBlur=bl;cx.beginPath();pts.forEach((p,k)=>k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.stroke()}return pts};
    const sz=Math.min(W,H)/6.6;
    for(const dx of[-.35,0,.35]){const t0=proj([dx,yp,0],a,t),b0=proj([dx*.8,.7,0],a,t);bolt(t0[0],t0[1],b0[0],b0[1],sz*.5,1.8)}
    if(ph<120){const c1=proj([-1.65,2.6,0],a,t),c2=proj([1.65,2.6,0],a,t);bolt(c1[0],c1[1]-4,c2[0],c2[1]-4,sz*.9,1.5)}
@@ -1141,6 +1149,57 @@ const frame=ms=>{
 let heroVis=true;const visIO=new IntersectionObserver(es=>{heroVis=es[0].isIntersecting});visIO.observe(cv);
 fit();
 if(still)frame(0);else{const loop=ms=>{if(heroVis&&!home.hidden&&document.visibilityState==='visible')frame(ms);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+/* power grid: faint circuit traces over the stars, with current flowing through them */
+const gc=document.getElementById('grid'),gx=gc.getContext('2d');
+let paths=[],trace=null,GW=0,GH=0,GR=1;
+const gDirs=[[1,0],[0,1],[-1,0],[0,-1]],gDiag=[[1,1],[-1,1],[-1,-1],[1,-1]];
+const buildGrid=()=>{
+ GW=innerWidth;GH=innerHeight;GR=Math.min(devicePixelRatio||1,1.5);gc.width=Math.round(GW*GR);gc.height=Math.round(GH*GR);gx.setTransform(GR,0,0,GR,0,0);
+ let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const g=40;
+ paths=[];const n=Math.max(7,Math.round(GW*GH/60000));
+ for(let i=0;i<n;i++){
+  let x=Math.round(rnd()*GW/g)*g,y=Math.round(rnd()*GH/g)*g,dir=Math.floor(rnd()*4);const pts=[[x,y]];
+  const segs=4+Math.floor(rnd()*6);
+  for(let k=0;k<segs;k++){
+   if(k&&rnd()<.4){const d2=gDiag[dir];x+=d2[0]*g*.5;y+=d2[1]*g*.5;pts.push([x,y])}
+   const d=gDirs[dir],len=g*(1+Math.floor(rnd()*4));x+=d[0]*len;y+=d[1]*len;pts.push([x,y]);
+   dir=(dir+(rnd()<.5?1:3))%4}
+  const seg=[];let L=0;for(let k=1;k<pts.length;k++){const l=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);seg.push(l);L+=l}
+  paths.push({pts,seg,L})}
+ trace=document.createElement('canvas');trace.width=gc.width;trace.height=gc.height;
+ const t=trace.getContext('2d');t.setTransform(GR,0,0,GR,0,0);t.lineJoin='round';t.lineWidth=1;
+ for(const p of paths){
+  t.strokeStyle='rgba(95,227,255,.075)';t.beginPath();p.pts.forEach((q,k)=>k?t.lineTo(q[0],q[1]):t.moveTo(q[0],q[1]));t.stroke();
+  t.fillStyle='#000';t.strokeStyle='rgba(95,227,255,.22)';
+  for(const q of[p.pts[0],p.pts[p.pts.length-1]]){t.beginPath();t.arc(q[0],q[1],2.6,0,7);t.fill();t.stroke()}}
+ gPulses.length=0;drawGrid(performance.now());
+};
+const gPulses=[];
+const gAt=(p,d)=>{for(let k=0;k<p.seg.length;k++){if(d<=p.seg[k]){const a=p.pts[k],b=p.pts[k+1],f=p.seg[k]?d/p.seg[k]:0;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}d-=p.seg[k]}return p.pts[p.pts.length-1]};
+let gLast=0,flash=null,nextFlash=6000;
+const drawGrid=ms=>{
+ const dt=Math.min(80,ms-gLast||16);gLast=ms;
+ gx.clearRect(0,0,GW,GH);if(trace)gx.drawImage(trace,0,0,GW,GH);
+ if(still||!paths.length)return;
+ /* distant lightning: a soft flicker of light somewhere near the edge */
+ if(!flash&&ms>nextFlash){flash={t:ms,x:Math.random()<.5?GW*(.05+Math.random()*.2):GW*(.75+Math.random()*.2),y:GH*(.1+Math.random()*.6),r:Math.max(GW,GH)*(.25+Math.random()*.15)};nextFlash=ms+9000+Math.random()*9000}
+ if(flash){const e=ms-flash.t;if(e>700)flash=null;else{const a=(e<60?e/60:e<140?.35+.65*Math.random():Math.max(0,1-(e-140)/560))*.16;
+  const g=gx.createRadialGradient(flash.x,flash.y,0,flash.x,flash.y,flash.r);g.addColorStop(0,`rgba(205,175,255,${a})`);g.addColorStop(.4,`rgba(150,105,255,${a*.45})`);g.addColorStop(1,'rgba(0,0,0,0)');gx.fillStyle=g;gx.fillRect(0,0,GW,GH)}}
+ while(gPulses.length<Math.min(9,paths.length)){const p=paths[Math.floor(Math.random()*paths.length)];gPulses.push({p,d:-Math.random()*200,v:80+Math.random()*120,c:Math.random()<.22?'255,216,74':'120,235,255'})}
+ gx.lineCap='round';
+ for(let i=gPulses.length-1;i>=0;i--){
+  const q=gPulses[i];q.d+=q.v*dt/1000;if(q.d<0)continue;
+  if(q.d>q.p.L+70){gPulses.splice(i,1);continue}
+  for(let s=0;s<7;s++){const d1=Math.min(q.p.L,q.d-s*9),d0=Math.min(q.p.L,q.d-(s+1)*9);if(d1<=0||d1<=d0)continue;
+   const A=gAt(q.p,Math.max(0,d0)),B=gAt(q.p,d1);gx.strokeStyle=`rgba(${q.c},${.6*(1-s/7)})`;gx.lineWidth=1.6;gx.beginPath();gx.moveTo(A[0],A[1]);gx.lineTo(B[0],B[1]);gx.stroke()}
+  if(q.d<=q.p.L){const H=gAt(q.p,q.d),g=gx.createRadialGradient(H[0],H[1],0,H[0],H[1],9);g.addColorStop(0,`rgba(${q.c},.95)`);g.addColorStop(1,`rgba(${q.c},0)`);gx.fillStyle=g;gx.beginPath();gx.arc(H[0],H[1],9,0,7);gx.fill()}
+  else{const E=q.p.pts[q.p.pts.length-1],a=1-(q.d-q.p.L)/70;gx.strokeStyle=`rgba(${q.c},${.7*a})`;gx.lineWidth=1.2;gx.beginPath();gx.arc(E[0],E[1],3+9*(1-a),0,7);gx.stroke()}
+ }
+};
+let gRT=0;addEventListener('resize',()=>{clearTimeout(gRT);gRT=setTimeout(buildGrid,150)});
+buildGrid();
+if(!still){let gPrev=0;const gLoop=ms=>{if(document.visibilityState==='visible'&&ms-gPrev>=32){gPrev=ms;drawGrid(ms)}requestAnimationFrame(gLoop)};requestAnimationFrame(gLoop)}
+
 
 }
 </script>
