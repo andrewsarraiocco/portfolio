@@ -185,6 +185,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--cy)}
 #about{background:var(--bg2)}
 .ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);align-items:start}
 .port{aspect-ratio:4/5;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.05) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.05) 23px 24px),rgba(8,9,12,.85);border:1px solid var(--line);display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-size:clamp(64px,9vw,110px);color:rgba(95,227,255,.35)}
+.port img{width:100%;height:100%;object-fit:cover;display:block}
 .ab h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:18px}
 .ab p{margin:0 0 16px;max-width:66ch;color:#d4d4d0}
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:28px}
@@ -195,7 +196,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--cy)}
 </style>
 <section class="band" id="about">
  <div class="wrap ab">
-  <div class="port brk" role="img" aria-label="Portrait placeholder">AS</div>
+  <div class="port brk"><img src="headshot.jpg" alt="Andrew Sarraiocco" width="720" height="900" loading="lazy"></div>
   <div>
    <h2>About</h2>
    <p>I'm a mechanical engineering student at Rutgers–New Brunswick, graduating in May 2027 with a 3.93 GPA and Dean's List every semester. I want to use engineering to help people, and I'm interested in the whole process: design, prototyping, testing, manufacturing, field engineering and project management.</p>
