@@ -238,13 +238,12 @@ html.editor-busy main,html.editor-busy header,html.editor-busy footer{pointer-ev
 
 
 
-/* Tesla study: a luminous experimental illustration with a quiet, engraved spacetime inset. */
-.coil-visual{background:radial-gradient(ellipse at 40% 34%,#20354c 0%,#101e2f 46%,#091320 100%)}
+/* A single experimental study of toroidal winding and curved spatial geometry. */
+.coil-visual{background:radial-gradient(ellipse at 50% 49%,#23354b 0%,#111e30 48%,#091320 100%)}
 .coil-visual .visual-head{position:relative;z-index:3}
 .coil-art{position:relative;isolation:isolate;overflow:hidden}
 .coil-art #tesla-hero{display:block;width:100%;position:relative;z-index:2;cursor:grab;touch-action:pan-y}
 .coil-art #tesla-hero:active{cursor:grabbing}
-.coil-art #bridge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;cursor:default}
 .coil-visual .visual-foot{position:relative;z-index:3;background:#0c1827b3}
 .coil-visual .visual-hint{font-size:.7rem;color:#abbad0;text-align:right}
 .coil-visual .visual-hint .equation{display:block;font:italic 1rem/1.4 var(--book);color:#d9c498}
@@ -275,9 +274,9 @@ html.editor-busy main,html.editor-busy header,html.editor-busy footer{pointer-ev
     
    </div>
    <figure class="visual coil-visual">
-    <div class="visual-head"><span class="mono" id="coil-topic">ELECTROMAGNETISM</span><div class="visual-controls"><button type="button" id="motion-toggle" aria-label="Pause Tesla coil animation"><span aria-hidden="true">Ⅱ</span> Pause</button><button type="button" id="rotate" aria-label="Change the viewing angle of the Tesla coil"><span aria-hidden="true">↻</span> Change view</button></div></div>
-    <div class="coil-art"><canvas id="bridge" aria-hidden="true"></canvas><canvas id="tesla-hero" role="img" aria-label="Rotating, conceptual three-dimensional Tesla coil with copper windings, a silver toroidal terminal and luminous branching electrical arcs. A delicate Einstein–Rosen bridge engraving sits off to one side. Drag to orbit or pause the animation."><span>Conceptual Tesla coil with an Einstein–Rosen bridge backdrop.</span></canvas></div>
-    <figcaption class="visual-foot"><div><strong id="coil-title">Tesla coil</strong><small id="coil-caption">Conceptual electrical discharge</small></div><span class="visual-hint"><span class="equation">z = ±2√(r − 1)</span>Einstein–Rosen bridge</span></figcaption>
+    <div class="visual-head"><span class="mono" id="coil-topic">FIELDS & GEOMETRY</span><div class="visual-controls"><button type="button" id="motion-toggle" aria-label="Pause physics visualization"><span aria-hidden="true">Ⅱ</span> Pause</button><button type="button" id="rotate" aria-label="Change the viewing angle of the spatial study"><span aria-hidden="true">↻</span> Change view</button></div></div>
+    <div class="coil-art"><canvas id="tesla-hero" role="img" aria-label="Rotating conceptual spatial study of an Einstein–Rosen bridge with a copper toroidal winding around its throat. Delicate blue and gold light travels around the winding and across the curved wireframe sheets. Drag to orbit or pause the animation."><span>Conceptual toroidal coil surrounding an Einstein–Rosen bridge.</span></canvas></div>
+    <figcaption class="visual-foot"><div><strong id="coil-title">Fields &amp; spacetime</strong><small id="coil-caption">Toroidal winding · conceptual study</small></div><span class="visual-hint"><span class="equation">z = ±2√(r − 1)</span>Einstein–Rosen bridge</span></figcaption>
    </figure>
   </div>
   <div class="metrics" id="hero-metrics" aria-label="Highlights from my work"></div>
@@ -338,9 +337,9 @@ html.editor-busy main,html.editor-busy header,html.editor-busy footer{pointer-ev
     "bridgeTitle": "Einstein–Rosen bridge",
     "bridgeCaption": "Conceptual spacetime illustration",
     "bridgeTopic": "GENERAL RELATIVITY",
-    "coilTopic": "ELECTROMAGNETISM",
-    "coilTitle": "Tesla coil",
-    "coilCaption": "Conceptual electrical discharge"
+    "toroidTopic": "FIELDS & GEOMETRY",
+    "toroidTitle": "Fields & spacetime",
+    "toroidCaption": "Toroidal winding · conceptual study"
   },
   "hero": {
     "pre": "Mechanical Engineering · Rutgers · Class of 2027",
@@ -1424,7 +1423,7 @@ function renderAll(){
  $("hero-heading").innerHTML=field("hero.titleLead","span","",false,"Headline")+ " "+field("hero.titleEmph","em","",false,"Italic headline");
  fieldInside("hero-lede","hero.lede",false,"Introduction");
  fieldInside("hero-cta","hero.cta1",false,"Project button text");fieldInside("hero-resume","hero.resumeLabel",false,"Resume button text");
- fieldInside("coil-topic","site.coilTopic",false,"Visual topic");fieldInside("coil-title","site.coilTitle",false,"Visual title");fieldInside("coil-caption","site.coilCaption",false,"Visual caption");
+ fieldInside("coil-topic","site.toroidTopic",false,"Visual topic");fieldInside("coil-title","site.toroidTitle",false,"Visual title");fieldInside("coil-caption","site.toroidCaption",false,"Visual caption");
  $("hero-metrics").innerHTML=DATA.hero.stats.map((v,i)=>`<div class="metric">${field("hero.stats."+i+".v","strong","",true,"Metric value")}${field("hero.stats."+i+".l","span","",false,"Metric label")}</div>`).join("");
  fieldInside("work-title","work.h",false,"Project section title");fieldInside("work-note","work.note",false,"Project note");fieldInside("work-more","work.more",false,"More projects button");
  fieldInside("drives-title","drives.h",false,"Interests heading");
@@ -1482,210 +1481,216 @@ function applyTheme(t){currentTheme=t==="dark"?"dark":"light";document.documentE
 applyTheme(currentTheme);$("theme-btn").addEventListener("click",()=>applyTheme(currentTheme==="dark"?"light":"dark"));
 let syncMotion = () => {};
 function initArtwork() {
-// Original artistic 3D Tesla coil study. This is not a circuit diagram or a physical simulation.
-// The normalized bridge embedding is an unobtrusive static engraving, not a traversable wormhole simulation.
-const cv=$("tesla-hero"),ctx=cv.getContext("2d"),backdrop=$("bridge"),backCtx=backdrop.getContext("2d");
-const TAU=Math.PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const motionButton=$("motion-toggle"),motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
-let angle=.42,tilt=-.24,targetAngle=angle,anim=0,viewIndex=0,drag=null,autoMotion=!still,autoRAF=0,
-    lastAutoTime=0,visualTime=1120,motionPhase=0,manualActive=false,heroVisible=true;
-const drawLine=(c,pts,color,width=1)=>{if(pts.length<2)return;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.strokeStyle=color;c.lineWidth=width;c.stroke()};
-const fillFace=(c,pts,color)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.fillStyle=color;c.fill()};
-const fitCanvas=(canvas,c)=>{
- const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h||!c)return null;
- const d=Math.min(window.devicePixelRatio||1,2),W=Math.round(w*d),H=Math.round(h*d);
- if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
- c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return{w,h};
-};
-function drawBackdrop(){
- const size=fitCanvas(backdrop,backCtx);if(!size)return;
- const {w,h}=size,c=backCtx;
- // Keep the normalized Schwarzschild spatial embedding upright and separate from the coil.
- // z = ±2√(r−1), i.e., r = 1+z²/4. Both sheets meet at the circular throat.
- const ox=w*.815,oy=h*.69,s=Math.min(w*.29/7.9,h*.47/6.7),tilt=.38,ct=Math.cos(tilt),st=Math.sin(tilt);
- const project=(r,theta,z)=>({x:ox+s*r*Math.cos(theta),y:oy+s*(-z*ct+r*Math.sin(theta)*st)});
- const rings=Array.from({length:17},(_,i)=>-3.0+6*i/16),steps=72;
- c.save();c.lineCap="round";c.lineJoin="round";
- // Very fine, distant back half of the engraving.
- for(const z of rings){
-  const r=1+z*z/4;
-  for(let half=0;half<2;half++){
-   const pts=Array.from({length:steps/2+1},(_,j)=>project(r,half*Math.PI+j*Math.PI/(steps/2),z));
-   const throat=Math.abs(z)<.001;
-   drawLine(c,pts,throat?(half?"rgba(204,183,146,.27)":"rgba(204,183,146,.55)"):(half?"rgba(145,164,184,.15)":"rgba(145,164,184,.31)"),throat?1.0:.65);
+ // A conceptual union of a normalized Einstein–Rosen spatial embedding and a copper toroidal winding.
+ // The animated light traces are artistic notation, not a simulated electromagnetic/gravitational coupling.
+ const cv=$("tesla-hero"),ctx=cv.getContext("2d");
+ if(!ctx)throw new Error("Canvas drawing is unavailable.");
+ const TAU=2*Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const motionButton=$("motion-toggle"),motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
+ let angle=.56,tilt=-.29,targetAngle=angle,anim=0,viewIndex=0,drag=null,autoMotion=!still,autoRAF=0,
+     lastAutoTime=0,visualTime=1380,motionPhase=0,manualActive=false,heroVisible=true;
+ const YMAX=2.94,LEVELS=22,N=40,R=1.72,TUBE=.35,WR=.388;
+ const rgb=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${clamp(a,0,1)})`;
+ const surface=(y,u)=>{const r=1+y*y/4;return[r*Math.cos(u),y,r*Math.sin(u)]};
+ const torus=(u,v,r=TUBE)=>[(R+r*Math.cos(v))*Math.cos(u),r*Math.sin(v),(R+r*Math.cos(v))*Math.sin(u)];
+ const rings=[],meridians=[],coil=[],windings=[],frame=[];
+ for(let i=0;i<=LEVELS;i++){
+  const y=-YMAX+2*YMAX*i/LEVELS,pts=Array.from({length:N+1},(_,j)=>surface(y,j*TAU/N));
+  frame.push(...pts);rings.push({pts,y,rim:i===0||i===LEVELS});
+ }
+ for(let j=0;j<N;j++){
+  const u=j*TAU/N;
+  for(const sign of [1,-1])meridians.push({pts:Array.from({length:LEVELS/2+1},(_,i)=>surface(sign*i*YMAX/(LEVELS/2),u)),u,sign});
+ }
+ // A solid toroidal core, wound along its poloidal cross section.
+ const U=60,V=18;
+ for(let i=0;i<U;i++)for(let j=0;j<V;j++){
+  const u=i/U*TAU,v=j/V*TAU,un=(i+1)/U*TAU,vn=(j+1)/V*TAU;
+  coil.push({p:[torus(u,v),torus(un,v),torus(un,vn),torus(u,vn)],u:(u+un)/2,v:(v+vn)/2});
+ }
+ const TURNS=44,SAMPLES=32;
+ for(let j=0;j<TURNS;j++){
+  const pts=Array.from({length:SAMPLES+1},(_,i)=>{
+   const u=(j+i/SAMPLES)/TURNS*TAU,v=i/SAMPLES*TAU;
+   return {p:torus(u,v,WR),u,v};
+  });
+  windings.push(pts);
+ }
+ const stars=Array.from({length:24},(_,i)=>({
+  x:(Math.sin((i+3)*131.43)*43758.54)%1,y:(Math.sin((i+9)*75.13)*12831.79)%1,r:.35+(i%5)*.095
+ }));
+ function stroke(p,color,width){
+  if(p.length<2)return;
+  ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);
+  for(let i=1;i<p.length;i++)ctx.lineTo(p[i].x,p[i].y);
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+ }
+ function fill(p,color){
+  ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);
+  for(let i=1;i<p.length;i++)ctx.lineTo(p[i].x,p[i].y);
+  ctx.closePath();ctx.fillStyle=color;ctx.fill();
+ }
+ function draw(){
+  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+  const dpr=Math.min(window.devicePixelRatio||1,1.8),W=Math.round(w*dpr),H=Math.round(h*dpr);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  ctx.lineJoin="round";ctx.lineCap="round";
+  const t=visualTime/1000,ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const roll=.042*Math.sin(motionPhase+.5),cr=Math.cos(roll),sr=Math.sin(roll);
+  function raw(p){
+   const [x,y,z]=p,X=x*ca+z*sa,Z0=-x*sa+z*ca,Y=y*ct-Z0*st,Z=y*st+Z0*ct,f=25/(25+Z);
+   return{x:(X*cr+Y*sr)*f,y:(X*sr-Y*cr)*f,z:Z};
+  }
+  const rawFrame=frame.map(raw),minX=Math.min(...rawFrame.map(q=>q.x)),maxX=Math.max(...rawFrame.map(q=>q.x)),minY=Math.min(...rawFrame.map(q=>q.y)),maxY=Math.max(...rawFrame.map(q=>q.y));
+  const scale=Math.min(w*.87/(maxX-minX),h*.91/(maxY-minY)),ox=w*.5-(minX+maxX)*scale/2,oy=h*.5-(minY+maxY)*scale/2;
+  const project=p=>{const q=raw(p);return{x:ox+q.x*scale,y:oy+q.y*scale,z:q.z}};
+  const waist=project([0,0,0]),power=.5+.5*Math.sin(t*1.24);
+  // A concentrated, low-contrast field of light keeps attention at the wound throat.
+  const glow=ctx.createRadialGradient(waist.x,waist.y,0,waist.x,waist.y,scale*2.55);
+  glow.addColorStop(0,"rgba(187,132,69,.19)");glow.addColorStop(.40,"rgba(72,119,191,.10)");glow.addColorStop(1,"rgba(72,119,191,0)");
+  ctx.fillStyle=glow;ctx.fillRect(waist.x-scale*2.55,waist.y-scale*2.55,scale*5.1,scale*5.1);
+  // Very faint stars and a single axis evoke an engraved scientific plate.
+  for(const q of stars){ctx.beginPath();ctx.fillStyle="rgba(190,205,221,.15)";ctx.arc(Math.abs(q.x)*w,Math.abs(q.y)*h,q.r,0,TAU);ctx.fill()}
+  ctx.save();ctx.setLineDash([2,6]);
+  stroke([project([0,-YMAX-.13,0]),project([0,YMAX+.13,0])],"rgba(168,191,214,.17)",.7);
+  ctx.restore();
+  const objects=[],frontWindings=[],depth=p=>p.reduce((sum,v)=>sum+v.z,0)/p.length;
+  // The bridge is a delicate, transparent wireframe. Render each continuous line as a
+  // path rather than thousands of independent canvas strokes. Split rings at their
+  // front/back transitions for depth and contrast.
+  const phase=(t*.26)%1,upperInk=[158,199,237],lowerInk=[206,180,142];
+  function grouped(pts,test,visit){
+   let part=[pts[0]],group=test(pts[0]);
+   for(let i=1;i<pts.length;i++){
+    const keep=test(pts[i]);
+    part.push(pts[i]);
+    if(keep!==group){if(part.length>1)visit(part,group);part=[pts[i]];group=keep;}
+   }
+   if(part.length>1)visit(part,group);
+  }
+  // A soft sheet tint emphasizes the depth of the embedding, not a solid surface.
+  for(const sign of [1,-1]){
+   const ink=sign===1?upperInk:lowerInk;
+   for(let j=0;j<18;j++){
+    const u=j*TAU/18,un=(j+1)*TAU/18;
+    const p=[];
+    for(let i=0;i<=12;i++)p.push(project(surface(sign*i*YMAX/12,u)));
+    for(let i=12;i>=0;i--)p.push(project(surface(sign*i*YMAX/12,un)));
+    fill(p,rgb(ink,.011));
+   }
+  }
+  for(const e of rings){
+   const p=e.pts.map(project),ink=e.y>=0?upperInk:lowerInk,radial=Math.abs(e.y)/YMAX,wave=Math.exp(-Math.pow((radial-phase)/.13,2));
+   grouped(p,q=>q.z<0,(pts,near)=>{
+     const a=e.rim?(near?.67:.26):(near?.39:.14)+wave*.11;
+     stroke(pts,rgb(ink,a),e.rim?1.2:.73);
+   });
+  }
+  for(const e of meridians){
+   const p=e.pts.map(project),near=depth(p)<0,ink=e.sign>0?upperInk:lowerInk;
+   stroke(p,rgb(ink,near?.38:.13),.76);
+  }
+  // Outward sweeps are smooth luminous whole rings, not flickering individual points.
+  for(const sign of [1,-1]){
+   for(let j=0;j<2;j++){
+    const q=(t*.26+j*.5)%1,y=sign*YMAX*(.10+.9*q),a=Math.sin(Math.PI*q),ink=sign>0?[124,202,255]:[247,190,112];
+    const p=Array.from({length:97},(_,k)=>project(surface(y,k*TAU/96)));
+    grouped(p,v=>v.z<0,(pts,near)=>{
+     const alpha=a*(near?.87:.38);stroke(pts,rgb(ink,alpha*.20),5.4);stroke(pts,rgb(ink,alpha),1.25+alpha*.65);
+    });
+   }
+  }
+  // Directional shading for the dark magnetic core; polished metal catches light on the outside.
+  function normal(u,v){
+   const nx=Math.cos(v)*Math.cos(u),ny=Math.sin(v),nz=Math.cos(v)*Math.sin(u),X=nx*ca+nz*sa,Z0=-nx*sa+nz*ca;
+   return {x:X,y:ny*ct-Z0*st,z:ny*st+Z0*ct};
+  }
+  const pulseAngle=t*1.03;
+  const angularDistance=(u,v)=>Math.abs(Math.atan2(Math.sin(u-v),Math.cos(u-v)));
+  for(const f of coil){
+   const p=f.p.map(project),n=normal(f.u,f.v),L=clamp(.38+.26*n.y-.24*n.z-.12*n.x,0,1);
+   const glint=Math.pow(Math.max(0,-.32*n.x+.63*n.y-.69*n.z),8);
+   const tone=[32+52*L+37*glint,39+52*L+32*glint,48+50*L+23*glint].map(Math.round);
+   objects.push({p,z:depth(p),fill:true,color:rgb(tone,1)});
+  }
+  // Continuous copper poloidal loops, rendered in visible groups. The copper
+  // highlight is attached to the winding rather than orbiting as a detached object.
+  // Test each copper sample against the opaque toroidal core along its perspective
+  // sightline. Drawing only truly visible wire portions avoids seams or floating turns
+  // when the view angle changes.
+  const eye=[25*sa*ct,-25*st,-25*ca*ct];
+  function wireVisible(world,n){
+   if(n.z>.16)return false;
+   const dx=eye[0]-world[0],dy=eye[1]-world[1],dz=eye[2]-world[2],len=Math.hypot(dx,dy,dz);
+   const vx=dx/len,vy=dy/len,vz=dz/len;
+   for(let dist=.085;dist<4.5;dist+=.12){
+    const x=world[0]+vx*dist,y=world[1]+vy*dist,z=world[2]+vz*dist,rad=Math.sqrt(x*x+z*z)-R;
+    if(rad*rad+y*y<TUBE*TUBE*.995)return false;
+   }
+   return true;
+  }
+  for(const turn of windings){
+   const samples=turn.map(({p,u,v})=>{const n=normal(u,v);return {p:project(p),u,v,n,visible:wireVisible(p,n)}});
+   let part=[];
+   function addPart(){
+    if(part.length<2)return;
+    const mid=part[Math.floor(part.length/2)],n=mid.n,near=clamp(.66-n.z*.55,0,1),
+     shine=clamp(.39+.35*n.y-.30*n.x-.31*n.z,0,1),pulse=Math.exp(-Math.pow(angularDistance(mid.u,pulseAngle)/.43,2));
+    const color=[Math.round(134+72*near+35*shine+14*pulse),Math.round(69+62*near+36*shine+42*pulse),Math.round(37+37*near+25*shine+35*pulse)];
+    const p=part.map(x=>x.p);frontWindings.push({p,z:depth(p),color:rgb(color,.99),width:clamp(scale*.039,1.2,2.45),pulse});
+   }
+   for(const sample of samples){
+    if(sample.visible){part.push(sample)}
+    else{addPart();part=[]}
+   }
+   addPart();
+  }
+  // Small orbiting light markers reinforce the curved geometry, entirely outside the coil.
+  for(const sign of [1,-1]){
+   const u=sign*t*.61+(sign===1?.55:2.85),y=sign*YMAX*(.54+.10*Math.sin(t*.5+sign)),ink=sign>0?[143,207,255]:[252,201,132];
+   for(let k=16;k>0;k--){
+    const p=[project(surface(y,u-sign*k*.034)),project(surface(y,u-sign*(k-1)*.034))];
+    const a=(1-k/17)**2;stroke(p,rgb(ink,a*.62),1.1+a*.6);
+   }
+   const p=project(surface(y,u));
+   ctx.save();ctx.shadowColor=rgb(ink,.95);ctx.shadowBlur=8;ctx.fillStyle=rgb(ink,.93);ctx.beginPath();ctx.arc(p.x,p.y,1.45,0,TAU);ctx.fill();ctx.restore();
+  }
+  // Two discreet blue light traces circle the outer rim of the winding, synchronizing with
+  // the copper highlight, with a tiny incandescent head and fading tail.
+  for(let j=0;j<2;j++){
+   const u=pulseAngle+j*Math.PI;
+   for(let k=0;k<45;k++){
+    const a=u-k*.034,b=u-(k+1)*.034,r=R+WR+.036,alpha=(1-k/45)**2*(j===0?.87:.52);
+    const p=[project([r*Math.cos(a),.055*Math.sin(2*a),r*Math.sin(a)]),project([r*Math.cos(b),.055*Math.sin(2*b),r*Math.sin(b)])];
+    const ink=j===0?[158,215,255]:[255,207,136];
+    objects.push({p,z:depth(p)-.07,color:rgb(ink,alpha),width:1.35+alpha*1.15,light:true,ink,opacity:alpha*.32});
+   }
+  }
+  objects.sort((a,b)=>b.z-a.z);
+  for(const f of objects){
+   if(f.fill)fill(f.p,f.color);
+   else{
+    if(f.light)stroke(f.p,rgb(f.ink,f.opacity),f.width*3.8);
+    if(f.wire)stroke(f.p,"rgba(31,20,14,.72)",f.width+1.0);
+    stroke(f.p,f.color,f.width);
+   }
+  }
+  frontWindings.sort((a,b)=>b.z-a.z);
+  for(const f of frontWindings){
+   stroke(f.p,"rgba(35,21,14,.72)",f.width+1.0);
+   stroke(f.p,f.color,f.width);
+  }
+  // A minimal two-dot highlight stays on the visible portion of the ring.
+  for(let j=0;j<2;j++){
+   const u=pulseAngle+j*Math.PI,r=R+WR+.04,p=project([r*Math.cos(u),.055*Math.sin(2*u),r*Math.sin(u)]);
+   if(p.z<.02){
+    const ink=j===0?"#b5e8ff":"#ffe0ad";
+    ctx.save();ctx.shadowColor=ink;ctx.shadowBlur=11;ctx.fillStyle=ink;ctx.beginPath();ctx.arc(p.x,p.y,1.7+power*.4,0,TAU);ctx.fill();ctx.restore();
+   }
   }
  }
- for(let j=0;j<18;j++){
-  const theta=j*TAU/18,pts=Array.from({length:49},(_,i)=>{const z=-3+6*i/48;return project(1+z*z/4,theta,z)});
-  drawLine(c,pts,Math.sin(theta)>0?"rgba(145,164,184,.30)":"rgba(145,164,184,.13)",.7);
- }
- // Accentuate the outer flares and throat, without obscuring the hardware.
- for(const z of [-3,0,3]){
-  const r=1+z*z/4,pts=Array.from({length:steps+1},(_,i)=>project(r,i*TAU/steps,z));
-  drawLine(c,pts,z===0?"rgba(218,190,140,.42)":"rgba(160,178,195,.32)",.95);
- }
- c.restore();
-}
-// Stylized hardware geometry in arbitrary display units.
-const solidFaces=[],edgeLines=[],wires=[],terminalEdges=[];
-function ring(r,y,n=60){return Array.from({length:n+1},(_,j)=>{const a=j/n*TAU;return[r*Math.cos(a),y,r*Math.sin(a)]})}
-function cylinder(r,y0,y1,base,n=36){
- for(let j=0;j<n;j++){
-  const a=j/n*TAU,b=(j+1)/n*TAU;
-  const color=base;
-  solidFaces.push({pts:[[r*Math.cos(a),y0,r*Math.sin(a)],[r*Math.cos(b),y0,r*Math.sin(b)],[r*Math.cos(b),y1,r*Math.sin(b)],[r*Math.cos(a),y1,r*Math.sin(a)]],color:`rgb(${color.join(",")})`,radial:a+(b-a)/2,material:base});
- }
- solidFaces.push({pts:ring(r,y1,n).slice(0,-1),color:`rgb(${base.map(v=>Math.min(255,v+19)).join(",")})`});
- edgeLines.push({pts:ring(r,y0),color:"#91a5b782",width:1},{pts:ring(r,y1),color:"#b5c4caaf",width:1});
-}
-function box(x0,y0,z0,x1,y1,z1){
- const v=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];
- const ff=[[[0,1,5,4],"#22394c"],[[1,2,6,5],"#16283b"],[[2,3,7,6],"#263b4e"],[[3,0,4,7],"#30465a"],[[4,5,6,7],"#41586a"],[[0,1,2,3],"#111d2c"]];
- for(const [f,color] of ff)solidFaces.push({pts:f.map(i=>v[i]),color,basePlate:true});
- for(const [a,b] of [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]])edgeLines.push({pts:[v[a],v[b]],color:"#869fb4a0",width:.9});
-}
-box(-1.48,-2.00,-.90,1.48,-1.73,.90);
-box(-1.42,-1.73,-.85,1.42,-1.65,.85);
-cylinder(.72,-1.65,-1.46,[59,72,83]);
-cylinder(.43,-1.47,1.40,[82,52,39],44);
-cylinder(.48,1.35,1.47,[119,136,146],32);
-cylinder(.16,1.43,1.71,[147,164,179],28);
-// Broad copper primary-ring silhouette at the foot of the central winding.
-for(let i=0;i<5;i++)wires.push({pts:ring(.91+i*.015,-1.42+i*.053,84),kind:"base",u:i/5});
-// Closely spaced helical curves create the familiar copper winding in the illustration.
-const turns=48,samples=turns*21,helix=[];
-for(let i=0;i<=samples;i++){const f=i/samples,a=f*turns*TAU;helix.push([.454*Math.cos(a),-1.45+2.79*f,.454*Math.sin(a)])}
-for(let i=0;i<samples;i++)wires.push({pts:[helix[i],helix[i+1]],kind:"secondary",u:i/samples});
-// Layered toroidal terminal geometry.
-const major=.91,tube=.25,terminalY=1.78,nU=45,nV=16;
-const torus=(u,v)=>[(major+tube*Math.cos(v))*Math.cos(u),terminalY+tube*Math.sin(v),(major+tube*Math.cos(v))*Math.sin(u)];
-for(let i=0;i<nU;i++)for(let j=0;j<nV;j++){
- const u=i/nU*TAU,v=j/nV*TAU,u1=(i+1)/nU*TAU,v1=(j+1)/nV*TAU;
- solidFaces.push({pts:[torus(u,v),torus(u1,v),torus(u1,v1),torus(u,v1)],color:"#8396a8",silver:[(u+u1)/2,(v+v1)/2]});
-}
-for(const v of [Math.PI/2,Math.PI*1.5])terminalEdges.push({pts:Array.from({length:100},(_,i)=>torus(i/99*TAU,v)),color:v===Math.PI/2?"#e1ecf34d":"#a9c0d12d",width:.75});
-const scenePoints=[...solidFaces.flatMap(f=>f.pts),...wires.flatMap(f=>f.pts)];
-// Reserve room around the terminal so electric-arc artistry never crowds the caption.
-const framing=[...scenePoints];
-for(const y of [1.0,3.25])for(let i=0;i<36;i++){const a=i/36*TAU;framing.push([2.75*Math.cos(a),y,2.75*Math.sin(a)])}
-function draw(){
- const size=fitCanvas(cv,ctx);if(!size)return;
- const {w,h}=size,c=ctx,ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
- const baseProject=p=>{const[x,y,z]=p,X=x*ca+z*sa,Z0=-x*sa+z*ca,Y=y*ct-Z0*st,Z=y*st+Z0*ct,f=24/(24+Z);return{x:X*f,y:-Y*f,z:Z}};
- const projected=framing.map(baseProject),minX=Math.min(...projected.map(p=>p.x)),maxX=Math.max(...projected.map(p=>p.x)),minY=Math.min(...projected.map(p=>p.y)),maxY=Math.max(...projected.map(p=>p.y));
- const scale=Math.min(w*.91/(maxX-minX),h*.94/(maxY-minY)),ox=w*.465-(minX+maxX)*scale/2,oy=h*.5-(minY+maxY)*scale/2;
- const project=p=>{const q=baseProject(p);return{x:ox+q.x*scale,y:oy+q.y*scale,z:q.z}};
- c.lineCap="round";c.lineJoin="round";
- // Subtle atmospheric lighting, not a flashing screen effect.
- const t=visualTime/1000,terminal=project([0,terminalY+.08,0]),foot=project([0,-2.03,0]);
- const power=.67+.17*Math.sin(t*1.65)+.1*Math.sin(t*2.7+.5);
- const glow=(x,y,r,stops)=>{
-  const g=c.createRadialGradient(x,y,0,x,y,r);
-  for(const [pos,col] of stops)g.addColorStop(pos,col);
-  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
- };
- glow(terminal.x,terminal.y,scale*2.65,[[0,"rgba(85,140,234,.20)"],[.38,"rgba(67,110,204,.07)"],[1,"rgba(67,110,204,0)"]]);
- c.save();c.translate(foot.x,foot.y+scale*.10);c.scale(1,.32);
- glow(0,0,scale*1.95,[[0,"rgba(0,0,0,.55)"],[.65,"rgba(0,0,0,.24)"],[1,"rgba(0,0,0,0)"]]);c.restore();
- // A restrained reference plane under the apparatus.
- for(let i=-4;i<=4;i++){
-  drawLine(c,[project([i*.53,-2.07,-1.7]),project([i*.53,-2.07,1.7])],"rgba(143,180,210,.10)",.65);
-  drawLine(c,[project([-2.1,-2.07,i*.42]),project([2.1,-2.07,i*.42])],"rgba(143,180,210,.08)",.65);
- }
- // Material lighting follows the view: a polished silver terminal and rich copper windings.
- function material(f){
-  if(f.silver){
-   const [u,v]=f.silver,side=Math.cos(u+angle+.62)*Math.cos(v),up=Math.sin(v);
-   const stripe=Math.pow(Math.max(0,.82*Math.cos(v-.87)+.18*Math.cos(u+angle-.6)),13);
-   const rim=Math.pow(Math.max(0,Math.cos(v+1.75)),7);
-   const L=clamp(.19+.36*(up+1)/2+.22*(side+1)/2+.24*stripe-.15*rim,0,1);
-   return `rgb(${[50+169*L,68+166*L,90+156*L].map(x=>Math.round(clamp(x,0,255))).join(",")})`;
-  }
-  if(f.radial!==undefined){
-   const light=.61+.29*Math.cos(f.radial+angle+.7)+.1*Math.cos(f.radial+angle-1.8);
-   return `rgb(${f.material.map(x=>Math.round(clamp(x*light,0,255))).join(",")})`;
-  }
-  return f.color;
- }
- // Draw surfaces and winding segments together from far to near to preserve depth.
- const objects=solidFaces.map(f=>{const pts=f.pts.map(project);return{pts,z:pts.reduce((a,b)=>a+b.z,0)/pts.length,color:material(f),basePlate:f.basePlate}}),frontWindings=[];
- // A continuous traveling copper highlight rather than the previous slow dim sweep.
- const phase=(t*.43)%1;
- for(const e of wires){
-  const pts=e.pts.map(project),z=pts.reduce((a,b)=>a+b.z,0)/pts.length;
-  const mid=e.pts[Math.floor(e.pts.length/2)],relativeDepth=z-baseProject([0,mid[1],0]).z,near=clamp(.57-relativeDepth*1.65,.15,1);
-  const delta=Math.abs(e.u-phase),pulse=Math.exp(-Math.pow(Math.min(delta,1-delta)/.10,2));
-  const copper=[Math.round(147+64*near+28*pulse),Math.round(81+50*near+40*pulse),Math.round(48+28*near+23*pulse)];
-  if(e.kind==="base"){
-   // Split each primary turn at the visible cylinder silhouette, not a floating wireframe ring.
-   for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1];objects.push({pts:[a,b],z:(a.z+b.z)/2,line:true,color:`rgba(${copper.join(",")},.94)`,width:2.65});}
-  }else if(relativeDepth<.045){
-   frontWindings.push({pts,color:`rgb(${copper.join(",")})`,width:clamp(scale*.024,1,1.7)+.29*pulse});
-  }
- }
- objects.sort((a,b)=>b.z-a.z);
- for(const f of objects){
-  if(f.line)drawLine(c,f.pts,f.color,f.width);
-  else{
-   fillFace(c,f.pts,f.color);
-   if(f.basePlate)drawLine(c,[...f.pts,f.pts[0]],"rgba(147,177,196,.25)",.75);
-  }
- }
- for(const e of frontWindings)drawLine(c,e.pts,e.color,e.width);
- // Paint only a very fine reflective line on the upper toroid.
- for(const e of terminalEdges.slice(0,1))drawLine(c,e.pts.map(project),e.color,e.width);
- // Continuously evolving streamer channels. Smooth noise retains their branching, jagged form
- // while the endpoints and glow travel gently: no rapid full-frame flashes.
- const rand=n=>{const x=Math.sin((n+1)*127.13)*43758.5453123;return x-Math.floor(x)};
- const smoothNoise=(seed,time)=>{
-  const i=Math.floor(time),f=time-i,k=f*f*(3-2*f);
-  return rand(seed+i*13)*(1-k)+rand(seed+(i+1)*13)*k-.5
- };
- function channel(a,b,seed,bend,count){
-  const p=[a];
-  for(let i=1;i<count;i++){
-   const u=i/count,belly=Math.sin(Math.PI*u),n=bend*belly;
-   p.push(a.map((v,k)=>{
-    const coarse=smoothNoise(seed+k*17,t*1.45+i*.52);
-    const fine=smoothNoise(seed+i*401+k*37,t*1.8);
-    return v+(b[k]-v)*u+n*(.82*coarse+.24*fine)+(k===1?.19*belly:0);
-   }));
-  }p.push(b);return p;
- }
- function spark(points,alpha,thickness,head=.2){
-  const pts=points.map(project),a=clamp(alpha,0,1);
-  // Three nested strokes establish an atmospheric halo, blue channel and white core.
-  c.save();c.globalCompositeOperation="lighter";
-  drawLine(c,pts,`rgba(56,108,229,${a*.09})`,thickness*7.4);
-  c.shadowColor="#668dff";c.shadowBlur=7;
-  drawLine(c,pts,`rgba(94,135,246,${a*.27})`,thickness*3.7);
-  c.shadowBlur=2;c.globalCompositeOperation="source-over";
-  drawLine(c,pts,`rgba(128,197,255,${a*.83})`,thickness*1.32);
-  c.shadowBlur=0;drawLine(c,pts,`rgba(238,250,255,${a*.86})`,thickness*.62);
-  // A short traveling bright front suggests energy propagating out the streamer.
-  const ix=Math.floor(head*(pts.length-2)),tip=pts.slice(ix,Math.min(ix+3,pts.length));
-  drawLine(c,tip,`rgba(211,240,255,${a*.36})`,thickness*1.2);
-  c.restore();
- }
- for(let j=0;j<5;j++){
-  const a=j*TAU/5+.15+.22*Math.sin(t*.31+j),r=2.30+.26*Math.sin(t*.86+j*2.19),rise=2.43+.43*Math.sin(j*1.66+.8)+.22*Math.sin(t*.77+j);
-  const end=[r*Math.cos(a+.14),rise,r*Math.sin(a+.14)],start=[1.145*Math.cos(a),terminalY+.045,1.145*Math.sin(a)];
-  const intensity=clamp(power*(.77+.25*Math.sin(t*1.17+j*2.31)),.24,.94),speed=(t*(.40+j*.045)+j*.29)%1;
-  const pts=channel(start,end,100+j*139,.80,25);
-  spark(pts,intensity,1.54,speed);
-  for(let k=0;k<2;k++){
-   const src=pts[7+k*6],side=k?-.39:.39,rr=r*.86+.24*k,aa=a+side;
-   const tip=[rr*Math.cos(aa),rise+(k?.25:-.28),rr*Math.sin(aa)];
-   spark(channel(src,tip,900+j*149+k*983,.45,13),intensity*(k?.43:.60),.72,(speed+k*.3)%1);
-  }
- }
- // Low-level corona around the toroid, and a soft blue pulse at the live terminal.
- c.save();c.globalCompositeOperation="lighter";
- glow(terminal.x,terminal.y,scale*.8,[[0,`rgba(117,179,255,${power*.085})`],[1,"rgba(117,179,255,0)"]]);
- c.restore();
-
-}
-function updateMotionButton(){motionButton.innerHTML=autoMotion?'<span aria-hidden="true">Ⅱ</span> Pause':'<span aria-hidden="true">▶</span> Play';motionButton.setAttribute("aria-label",autoMotion?"Pause Tesla coil animation":"Play Tesla coil animation")}
+function updateMotionButton(){motionButton.innerHTML=autoMotion?'<span aria-hidden="true">Ⅱ</span> Pause':'<span aria-hidden="true">▶</span> Play';motionButton.setAttribute("aria-label",autoMotion?"Pause physics visualization":"Play physics visualization")}
 function canAuto(){return autoMotion&&!drag&&!manualActive&&heroVisible&&!isProject&&document.visibilityState!=="hidden"}
 function stopAuto(){if(autoRAF)cancelAnimationFrame(autoRAF);autoRAF=0;lastAutoTime=0}
 function startAuto(){if(!autoRAF&&canAuto())autoRAF=requestAnimationFrame(autoStep)}
@@ -1702,7 +1707,7 @@ motionPreference.addEventListener?.("change",e=>setMotion(!e.matches));
 document.addEventListener("visibilitychange",syncMotion);
 if("IntersectionObserver" in window)new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;syncMotion()},{threshold:.05}).observe(cv);
 function changeView(){
- const tilts=[-.34,-.12,-.26,-.18],nextTilt=tilts[viewIndex++%tilts.length],fromAngle=angle,fromTilt=tilt;targetAngle=angle+Math.PI/3;
+ const tilts=[-.37,.20,-.17,.34],nextTilt=tilts[viewIndex++%tilts.length],fromAngle=angle,fromTilt=tilt;targetAngle=angle+Math.PI/3;
  cancelAnimationFrame(anim);manualActive=true;stopAuto();
  if(motionPreference.matches){angle=targetAngle;tilt=nextTilt;manualActive=false;draw();syncMotion();return}
  const start=performance.now();
@@ -1714,13 +1719,11 @@ cv.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)r
 cv.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;angle=drag.angle+(e.clientX-drag.x)*.012;tilt=clamp(drag.tilt+(e.clientY-drag.y)*.006,-.44,.44);draw()});
 const stopDrag=e=>{if(drag?.id===e.pointerId){drag=null;targetAngle=angle;syncMotion()}};
 cv.addEventListener("pointerup",stopDrag);cv.addEventListener("pointercancel",stopDrag);cv.addEventListener("lostpointercapture",stopDrag);
-if(!ctx||!backCtx)throw new Error("Canvas drawing is unavailable.");
-drawBackdrop();draw();updateMotionButton();
+draw();updateMotionButton();
 if("ResizeObserver" in window){
  new ResizeObserver(draw).observe(cv);
- new ResizeObserver(drawBackdrop).observe(backdrop);
 }else{
- addEventListener("resize",()=>{drawBackdrop();draw()},{passive:true});
+ addEventListener("resize",draw,{passive:true});
 }
 return syncMotion;
 }
@@ -1939,7 +1942,7 @@ async function loadPublic(){
 }
 renderAll();route(true);
 try{syncMotion=initArtwork();syncMotion()}catch(error){
- console.warn("Tesla artwork unavailable; the portfolio remains usable.",error);
+ console.warn("Physics artwork unavailable; the portfolio remains usable.",error);
  $("motion-toggle").hidden=true;
  $("rotate").hidden=true;
 }
