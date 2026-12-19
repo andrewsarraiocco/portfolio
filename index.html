@@ -1348,6 +1348,7 @@ html.editor-busy main,html.editor-busy header,html.editor-busy footer{pointer-ev
   ]
 }</script>
 <script>
+(function () {
 "use strict";
 const DEFAULT_DATA=JSON.parse(document.getElementById("data").textContent);
 const LEGACY_DEFAULT=JSON.parse(document.getElementById("legacy-default").textContent);
@@ -1479,6 +1480,8 @@ let spyFrame=0;addEventListener("scroll",()=>{if(isProject||spyFrame)return;spyF
 let currentTheme="light";try{currentTheme=localStorage.getItem("as-portfolio-theme")||"light"}catch{}
 function applyTheme(t){currentTheme=t==="dark"?"dark":"light";document.documentElement.dataset.theme=currentTheme;$("theme-btn").textContent=currentTheme==="dark"?"☀":"◐";$("theme-btn").setAttribute("aria-label",currentTheme==="dark"?"Switch to light theme":"Switch to dark theme");document.querySelector('meta[name="theme-color"]').content=currentTheme==="dark"?"#121a25":"#f6f2e9";try{localStorage.setItem("as-portfolio-theme",currentTheme)}catch{}}
 applyTheme(currentTheme);$("theme-btn").addEventListener("click",()=>applyTheme(currentTheme==="dark"?"light":"dark"));
+let syncMotion = () => {};
+function initArtwork() {
 // Original artistic 3D Tesla coil study. This is not a circuit diagram or a physical simulation.
 // The Einstein–Rosen geometry is a static engraved backdrop; the coil is the only animated hero.
 const cv=$("tesla-hero"),ctx=cv.getContext("2d"),backdrop=$("bridge"),backCtx=backdrop.getContext("2d");
@@ -1534,8 +1537,8 @@ const turns=40,samples=turns*25,helix=[];
 for(let i=0;i<=samples;i++){const f=i/samples,a=f*turns*TAU;helix.push([.454*Math.cos(a),-1.45+2.79*f,.454*Math.sin(a)])}
 for(let i=0;i<samples;i++)wires.push({pts:[helix[i],helix[i+1]],kind:"secondary",u:i/samples});
 // Layered toroidal terminal geometry.
-const major=.91,tube=.25,top=1.78,nU=45,nV=16;
-const torus=(u,v)=>[(major+tube*Math.cos(v))*Math.cos(u),top+tube*Math.sin(v),(major+tube*Math.cos(v))*Math.sin(u)];
+const major=.91,tube=.25,terminalY=1.78,nU=45,nV=16;
+const torus=(u,v)=>[(major+tube*Math.cos(v))*Math.cos(u),terminalY+tube*Math.sin(v),(major+tube*Math.cos(v))*Math.sin(u)];
 for(let i=0;i<nU;i++)for(let j=0;j<nV;j++){
  const u=i/nU*TAU,v=j/nV*TAU,u1=(i+1)/nU*TAU,v1=(j+1)/nV*TAU;
  const lam=.52+.29*Math.sin(v)+.18*Math.cos(u-.7)*Math.cos(v),spec=Math.pow(Math.max(0,Math.sin(v)*.7+Math.cos(u-.8)*.3),7);
@@ -1589,12 +1592,12 @@ function draw(){
  }
  if(envelope>.015){
   for(let j=0;j<3;j++){
-   const a=j*TAU/3+burst*.83+.32,spread=2.24+.28*rnd(j*19),end=[spread*Math.cos(a+.13),2.32+.60*rnd(j+12),spread*Math.sin(a+.13)],start=[1.13*Math.cos(a),top+.04,1.13*Math.sin(a)];
+   const a=j*TAU/3+burst*.83+.32,spread=2.24+.28*rnd(j*19),end=[spread*Math.cos(a+.13),2.32+.60*rnd(j+12),spread*Math.sin(a+.13)],start=[1.13*Math.cos(a),terminalY+.04,1.13*Math.sin(a)];
    const pts=branch(start,end,70+j*37,.72,9);spark(pts,envelope*(.96-.13*j),1.42);
    const split=pts[4],b=[1.92*Math.cos(a+.31),2.04+.43*rnd(j+28),1.92*Math.sin(a+.31)];
    spark(branch(split,b,175+j*11,.40,5),envelope*.51,.76);
   }
-  const center=project([0,top+.15,0]);c.save();c.fillStyle=`rgba(155,206,255,${.05*envelope})`;c.shadowColor="#a4d6ff";c.shadowBlur=24;c.beginPath();c.arc(center.x,center.y,30*scale/70,0,TAU);c.fill();c.restore();
+  const center=project([0,terminalY+.15,0]);c.save();c.fillStyle=`rgba(155,206,255,${.05*envelope})`;c.shadowColor="#a4d6ff";c.shadowBlur=24;c.beginPath();c.arc(center.x,center.y,30*scale/70,0,TAU);c.fill();c.restore();
  }
  if(w>=400){
   const pin=project([0.57,.08,0]),tx=Math.max(13,pin.x-78),ty=pin.y+4;
@@ -1632,7 +1635,16 @@ cv.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)r
 cv.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;angle=drag.angle+(e.clientX-drag.x)*.012;tilt=clamp(drag.tilt+(e.clientY-drag.y)*.006,-.44,.44);draw()});
 const stopDrag=e=>{if(drag?.id===e.pointerId){drag=null;targetAngle=angle;syncMotion()}};
 cv.addEventListener("pointerup",stopDrag);cv.addEventListener("pointercancel",stopDrag);cv.addEventListener("lostpointercapture",stopDrag);
-new ResizeObserver(draw).observe(cv);new ResizeObserver(drawBackdrop).observe(backdrop);drawBackdrop();draw();updateMotionButton();renderAll();route(true);syncMotion();
+if(!ctx||!backCtx)throw new Error("Canvas drawing is unavailable.");
+drawBackdrop();draw();updateMotionButton();
+if("ResizeObserver" in window){
+ new ResizeObserver(draw).observe(cv);
+ new ResizeObserver(drawBackdrop).observe(backdrop);
+}else{
+ addEventListener("resize",()=>{drawBackdrop();draw()},{passive:true});
+}
+return syncMotion;
+}
 
 // ----- GitHub owner editor: no token is embedded, persisted or sent to any third party. -----
 const OWNER="andrewsarraiocco",REPOSITORY="portfolio";
@@ -1846,10 +1858,17 @@ async function loadPublic(){
   if(r.ok){const content=normalizeContent(await r.json());if(!ED&&!unlocking){DATA=content;rerender()}}
  }catch{/* Inline defaults remain available offline and on the first deployment. */}
 }
+renderAll();route(true);
+try{syncMotion=initArtwork();syncMotion()}catch(error){
+ console.warn("Tesla artwork unavailable; the portfolio remains usable.",error);
+ $("motion-toggle").hidden=true;
+ $("rotate").hidden=true;
+}
 try{localStorage.removeItem("pf-gh-token")}catch{}
 const wantsEditor=new URLSearchParams(location.search).has("edit");
 if(wantsEditor){$("editor-lock").hidden=false;$("editor-token").focus()}else{loadPublic()}
 
+})();
 </script>
 </body>
 </html>
