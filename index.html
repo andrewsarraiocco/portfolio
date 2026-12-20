@@ -121,11 +121,11 @@ section.block{padding:clamp(62px,8vw,104px) 0;border-bottom:1px solid var(--line
 .interests{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.interest{padding:24px 0 0;border-top:2px solid var(--line)}.interest:nth-child(1){border-color:var(--accent)}.interest:nth-child(2){border-color:#839bb5}.interest:nth-child(3){border-color:#bf937a}.interest .interest-symbol{display:flex;align-items:center;width:42px;height:42px;margin-bottom:16px;color:var(--accent);font:500 1.8rem var(--mono)}.interest h3{margin:0 0 10px;font-size:1.28rem}.interest p{color:var(--muted);font-size:.95rem;line-height:1.75}.text-link{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:.87rem;margin-top:13px}.text-link:hover{text-decoration:underline;text-underline-offset:4px}
 .experience-list{border-top:1px solid var(--line)}.experience-item{display:grid;grid-template-columns:1fr 1.35fr auto;gap:25px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);transition:background .16s}.experience-item:hover{background:var(--surface2)}.experience-item .co{font-weight:720;font-size:1.13rem;letter-spacing:-.03em;line-height:1.35}.experience-item .role{font-size:.83rem;color:var(--muted);margin-top:4px;line-height:1.5}.experience-item .win{font-size:.93rem;color:var(--ink)}.experience-item .time{text-align:right;font-size:.8rem;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:15px}.experience-item:hover .arrow{color:var(--accent);transform:translateX(3px)}
 .about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,6vw,80px);align-items:start}.portrait{background:var(--soft);border-radius:18px;border:1px solid var(--line);overflow:hidden;aspect-ratio:4/4.5;position:relative;display:grid;place-items:center}.portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.portrait-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background-image:linear-gradient(#365b3f12 1px,transparent 1px),linear-gradient(90deg,#365b3f12 1px,transparent 1px);background-size:32px 32px}.portrait-fallback b{font:700 clamp(4rem,9vw,7rem)/1 var(--sans);letter-spacing:-.1em;color:var(--accent)}.portrait-fallback span{font-size:.78rem;color:var(--accent);font-weight:600}.portrait-cap{display:flex;justify-content:space-between;gap:14px;padding:13px 2px;color:var(--muted);font-size:.81rem}.about-copy h2{margin:7px 0 22px}.about-copy p{color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:15px}.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 25px;border-top:1px solid var(--line);padding-top:25px;margin-top:24px}.skill h3{font-size:.98rem;letter-spacing:-.015em;color:var(--ink);margin-bottom:8px}.skill p{margin:0;font-size:.86rem;line-height:1.65}
-.contact{padding:64px 0}.contact-panel{background:var(--panel);color:var(--paneltext);border-radius:18px;padding:clamp(30px,5vw,56px);display:grid;grid-template-columns:1.2fr auto;gap:30px;align-items:center}.contact-panel .eyebrow{color:#a7cbb5}.contact-panel h2{margin:7px 0 13px}.contact-panel p{color:#bdcbc4;max-width:55ch}.contact-panel .btn{background:#dbece0;color:#24332a}.contact-panel .btn.secondary{background:transparent;color:#dbece0;border-color:#5a7165}.contact-panel .btn:hover{filter:brightness(1.1);background:#b9ddc3;color:#17271d}.contact-panel .email{display:block;color:#c9e4d0;font-size:.91rem;font-weight:600;margin-top:11px;overflow-wrap:anywhere}.contact-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end;max-width:350px}.footer{border-top:1px solid var(--line);padding:24px 0 28px;color:var(--muted);font-size:.83rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer a:hover{color:var(--accent)}
+.contact{padding:64px 0}.contact-panel{background:var(--panel);color:var(--paneltext);border-radius:18px;padding:clamp(30px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:30px;align-items:center}.contact-panel .eyebrow{color:#a7cbb5}.contact-panel h2{margin:7px 0 13px}.contact-panel p{color:#bdcbc4;max-width:55ch}.contact-panel .btn{background:#dbece0;color:#24332a}.contact-panel .btn.secondary{background:transparent;color:#dbece0;border-color:#5a7165}.contact-panel .btn:hover{filter:brightness(1.1);background:#b9ddc3;color:#17271d}.contact-panel .email{display:block;color:#c9e4d0;font-size:.91rem;font-weight:600;margin-top:11px;overflow-wrap:anywhere}.contact-actions{display:flex;gap:9px;flex-wrap:nowrap;justify-content:flex-end;max-width:none;align-items:center}.contact-actions .btn{white-space:nowrap;flex-shrink:0}.footer{border-top:1px solid var(--line);padding:24px 0 28px;color:var(--muted);font-size:.83rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer a:hover{color:var(--accent)}
 .project-page{padding:45px 0 76px;min-height:70vh}.project-header{display:grid;grid-template-columns:1.2fr .8fr;gap:42px;align-items:center;margin-top:26px}.project-header h1{font-size:clamp(2.4rem,4.7vw,4.7rem);margin:10px 0 12px;max-width:17ch}.project-header .meta{color:var(--muted);font-size:.94rem;margin:6px 0}.project-header .thumb{border-radius:18px;border:1px solid var(--line);aspect-ratio:1.3}.project-header .thumb svg{width:40%;height:65%;max-width:210px}.project-header .aim{font-size:1.13rem;color:var(--muted);line-height:1.65;margin-top:22px;max-width:58ch}.award{font-size:.91rem;color:var(--accent2);font-weight:750;margin-top:12px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.chip{border:1px solid var(--line);padding:5px 10px;border-radius:7px;font-size:.76rem;color:var(--muted);font-weight:550}.case-section{margin:48px 0 0;padding-top:33px;border-top:1px solid var(--line)}.case-section h2{max-width:30ch;margin-bottom:24px}.case-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:10px 0 32px}.case-stats .metric{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:23px}.case-stats strong{color:var(--accent);font-size:clamp(1.8rem,3.4vw,2.65rem)}.case-body{display:grid;grid-template-columns:1fr 1.2fr;grid-template-areas:"challenge approach" "result approach";gap:16px}.case-body section{padding:25px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.case-body h3{margin-bottom:12px;letter-spacing:-.025em}.case-body p,.case-body li{font-size:.96rem;color:var(--muted);line-height:1.75}.case-body ul{margin:0;padding-left:19px}.case-body li{padding-left:3px;margin-bottom:11px}.case-body li::marker{color:var(--accent)}.challenge{grid-area:challenge}.approach{grid-area:approach}.result{grid-area:result}.case-body .result{background:var(--soft);border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}.case-body .result p{color:var(--ink)}.project-nav{display:flex;justify-content:space-between;gap:18px;margin-top:42px;padding-top:22px;border-top:1px solid var(--line)}.project-nav a:last-child{text-align:right}.project-nav small{display:block;color:var(--muted);font-size:.78rem}.project-nav strong{display:block;font-size:.98rem;font-weight:700;color:var(--accent);margin-top:3px}
-@media(max-width:1000px){.wrap{width:calc(100% - 64px)}.nav{gap:22px}.nav-links{gap:17px}.brand{font-size:.94rem}.nav-links a{font-size:.85rem}.hero-grid{gap:32px}.card-body{padding:18px}.contact-panel{grid-template-columns:1fr}.contact-actions{justify-content:flex-start;max-width:none}}
+@media(max-width:1000px){.wrap{width:calc(100% - 64px)}.nav{gap:22px}.nav-links{gap:17px}.brand{font-size:.94rem}.nav-links a{font-size:.85rem}.hero-grid{gap:32px}.card-body{padding:18px}.contact-panel{grid-template-columns:1fr}.contact-actions{justify-content:flex-start;flex-wrap:wrap;max-width:none}}
 @media(max-width:820px){.wrap{width:calc(100% - 38px)}.nav{height:66px;gap:10px}.brand{margin-right:auto}.brand-mark{width:34px;height:34px}.nav-actions{gap:7px}.nav-actions .btn{display:none}.mobile-menu{display:grid}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;margin:0;padding:12px 19px 18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.nav-links.open{display:flex;flex-direction:column;align-items:stretch;gap:0}.nav-links a{font-size:1rem;padding:10px 7px}.nav-links a[aria-current]::after{left:7px;right:auto;width:24px}.hero{padding-top:40px}.hero-grid{grid-template-columns:1fr;gap:30px}.hero h1{font-size:clamp(2.8rem,11vw,4.35rem);max-width:12ch}.hero .location{margin-top:17px}.visual canvas{height:270px}.metrics{grid-template-columns:1fr 1fr;margin-top:29px}.metric{padding:17px 13px!important}.metric:nth-child(odd){padding-left:0!important;border-left:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.section-top{display:block;margin-bottom:22px}.section-top .intro{margin-top:12px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.interests{grid-template-columns:1fr;gap:22px}.interest{padding-top:19px}.interest .interest-symbol{float:left;margin:0 15px 5px 0}.interest h3{padding-top:4px}.interest p,.interest .text-link{clear:both}.experience-item{grid-template-columns:1fr auto;gap:6px 15px;padding:19px 0}.experience-item .win{grid-column:1/-1;grid-row:2}.experience-item .time{grid-column:2;grid-row:1;white-space:normal;max-width:112px;flex-wrap:wrap;justify-content:flex-end;gap:4px;line-height:1.4}.experience-item .role{font-size:.8rem}.about-grid{grid-template-columns:1fr}.portrait{max-width:330px;aspect-ratio:4/4}.portrait-cap{max-width:330px}.project-header{grid-template-columns:1fr;gap:24px}.project-header .thumb{aspect-ratio:1.9}.case-section{margin-top:30px}.case-body{grid-template-columns:1fr;grid-template-areas:"challenge" "approach" "result"}.case-body section{padding:22px}}
-@media(max-width:470px){.brand{font-size:.86rem;gap:8px}.project-grid{grid-template-columns:1fr}.thumb{aspect-ratio:2.1}.card-body{padding:18px}.card h3{font-size:1.27rem}.card p{font-size:.9rem}.skills-grid{grid-template-columns:1fr}.contact{padding:42px 0}.contact-panel{padding:27px 21px}.visual-head,.visual-foot{padding-left:15px;padding-right:15px}.visual canvas{height:235px}.visual-foot small{font-size:.7rem}.contact-actions .btn{font-size:.82rem}.project-nav strong{font-size:.87rem}}
+@media(max-width:470px){.brand{font-size:.86rem;gap:8px}.project-grid{grid-template-columns:1fr}.thumb{aspect-ratio:2.1}.card-body{padding:18px}.card h3{font-size:1.27rem}.card p{font-size:.9rem}.skills-grid{grid-template-columns:1fr}.contact{padding:42px 0}.contact-panel{padding:27px 21px}.visual-head,.visual-foot{padding-left:15px;padding-right:15px}.visual canvas{height:235px}.visual-foot small{font-size:.7rem}.contact-actions{gap:6px}.contact-actions .btn{font-size:.78rem;padding:9px 10px}.project-nav strong{font-size:.87rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* Academic editorial typography — classic serif, minimal navigation. */
@@ -249,6 +249,74 @@ html.editor-busy main,html.editor-busy header,html.editor-busy footer{pointer-ev
 .coil-visual .visual-hint .equation{display:block;font:italic 1rem/1.4 var(--book);color:#d9c498}
 @media(max-width:470px){.coil-visual .visual-hint{font-size:.61rem}.coil-visual .visual-hint .equation{font-size:.85rem}}
 
+/* A branch-based career timeline: original geometry, colored tracks, and readable project cards. */
+#projects{--year-col:76px;--lane-gap:18px;--industry:#a57535;--research:#447e9b;--student:#6d8669;--axis:#a2a29b}
+html[data-theme="dark"] #projects{--industry:#d6ad71;--research:#8dbbda;--student:#9fbe95;--axis:#58697b}
+.timeline-filters{display:grid;grid-template-columns:var(--year-col) repeat(3,minmax(0,1fr));gap:var(--lane-gap);margin:22px 0 0;align-items:stretch}
+.timeline-filters .filter{display:flex;align-items:center;gap:9px;justify-content:flex-start;padding:9px 12px;border-radius:3px;font-size:.77rem;min-height:39px;line-height:1.25}
+.timeline-filters .filter:first-child{justify-content:center}
+.timeline-filters .filter[data-track]{border-color:color-mix(in srgb,var(--branch) 43%,var(--line));font-weight:600}
+.timeline-filters .filter[data-track][aria-pressed=true]{background:color-mix(in srgb,var(--branch) 15%,var(--surface));color:var(--ink);border-color:var(--branch)}
+.timeline-filters .track-dot,.timeline-card .branch-dot{height:8px;width:8px;flex:0 0 8px;border-radius:50%;background:var(--branch);box-shadow:0 0 0 3px color-mix(in srgb,var(--branch) 14%,transparent)}
+[data-track="industry"]{--branch:var(--industry)}
+[data-track="research"]{--branch:var(--research)}
+[data-track="student"]{--branch:var(--student)}
+.timeline-board{position:relative;isolation:isolate;display:block;--track-count:3;padding:5px 0 14px}
+.timeline-board[data-filtered="true"]{--track-count:1}
+.timeline-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.timeline-year{position:relative;z-index:1;display:grid;grid-template-columns:repeat(var(--track-count),minmax(0,1fr));column-gap:var(--lane-gap);row-gap:13px;padding:43px 0 19px calc(var(--year-col) + var(--lane-gap))}
+.timeline-year-axis{position:absolute;left:0;top:11px;width:var(--year-col);height:25px;display:flex;justify-content:space-between;align-items:center}
+.timeline-year-mark{font:400 1.39rem/1 var(--serif);letter-spacing:-.025em;color:var(--ink);background:var(--bg);padding:2px 4px 2px 0}
+.timeline-year-node{width:9px;height:9px;border-radius:50%;border:2px solid var(--axis);background:var(--bg);box-shadow:0 0 0 4px var(--bg);flex-shrink:0}
+.timeline-lane{min-width:0;display:flex;flex-direction:column;gap:14px;padding-left:17px;position:relative}
+.timeline-board[data-filtered="true"] .timeline-lane{max-width:680px}
+.timeline-entry{position:relative;min-width:0}
+.timeline-node{position:absolute;left:-17px;top:23px;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:var(--branch);box-shadow:0 0 0 3px var(--bg),0 0 0 4px color-mix(in srgb,var(--branch) 28%,transparent);z-index:2}
+.timeline-entry>.card{border:1px solid var(--line);border-left:2px solid color-mix(in srgb,var(--branch) 63%,var(--line));position:relative;min-width:0;box-shadow:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.timeline-entry>.card:hover,.timeline-entry>.card:focus-visible{border-color:var(--branch);transform:translateY(-2px);box-shadow:0 7px 23px color-mix(in srgb,var(--branch) 14%,transparent)}
+.timeline-card .thumb{aspect-ratio:3.2/1;min-height:76px;border-bottom:1px solid var(--line)}
+.timeline-card .thumb svg{height:68%;max-width:44%}
+.timeline-card .thumb .kind{display:none}
+.timeline-card .card-body{padding:13px 14px 15px;gap:6px;min-width:0}
+.timeline-card .timeline-date{font:500 .67rem/1.45 var(--sans);color:var(--muted);letter-spacing:.015em}
+.timeline-card .timeline-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.timeline-card .timeline-cat{display:none;font:500 .63rem/1.35 var(--sans);color:var(--branch);align-items:center;gap:5px}
+.timeline-card .timeline-cat .branch-dot{width:5px;height:5px;flex-basis:5px;box-shadow:none}
+.timeline-card .org{font-size:.68rem;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.timeline-card h3{font-size:clamp(1.22rem,1.65vw,1.52rem);line-height:1.1;margin:0;overflow-wrap:anywhere}
+.timeline-card .timeline-role{font:400 .74rem/1.4 var(--sans);color:var(--muted)}
+.timeline-card .card-bottom{padding-top:8px;gap:8px;align-items:center}
+.timeline-card .outcome{font-size:.72rem;line-height:1.4;overflow-wrap:anywhere}
+.timeline-card .card-arrow{width:25px;height:25px;flex-shrink:0;font-size:.79rem}
+.timeline-board[data-filtered="true"] .timeline-card{display:grid;grid-template-columns:minmax(100px,.38fr) minmax(0,1fr)}
+.timeline-board[data-filtered="true"] .timeline-card .thumb{aspect-ratio:auto;height:100%;min-height:155px;border-bottom:0;border-right:1px solid var(--line)}
+.timeline-board[data-filtered="true"] .timeline-card .thumb svg{max-width:65%}
+.timeline-empty{padding:24px 0;color:var(--muted)}
+html.editing .timeline-card .thumb{min-height:110px}
+html.editing .timeline-card .card-body{min-height:150px}
+@media(max-width:950px) and (min-width:761px){
+ #projects{--year-col:58px;--lane-gap:11px}
+ .timeline-lane{padding-left:13px}.timeline-node{left:-13px}
+ .timeline-card .card-body{padding:12px}.timeline-card h3{font-size:1.24rem}
+ .timeline-filters .filter{padding:8px 6px;font-size:.7rem;gap:6px}
+}
+@media(max-width:760px){
+ #projects{--year-col:46px;--lane-gap:12px}
+ .timeline-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+ .timeline-filters .filter{padding:8px 9px;min-height:35px;font-size:.7rem}
+ .timeline-year{grid-template-columns:minmax(0,1fr);padding-top:38px;padding-bottom:14px;row-gap:13px}
+ .timeline-year-axis{top:10px}.timeline-year-mark{font-size:1.14rem}.timeline-year-node{width:7px;height:7px}
+ .timeline-lane:empty{display:none}
+ .timeline-lane{padding-left:14px}.timeline-node{left:-14px;top:21px}
+ .timeline-card .timeline-cat{display:inline-flex}
+ .timeline-card h3{font-size:1.45rem}
+ .timeline-card .thumb{aspect-ratio:3.1/1}
+ .timeline-card .card-body{padding:13px}
+ .timeline-board[data-filtered="true"] .timeline-card{display:flex}
+ .timeline-board[data-filtered="true"] .timeline-card .thumb{aspect-ratio:3.1/1;height:auto;min-height:76px;border-right:0;border-bottom:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){.timeline-entry>.card{transition:none}.timeline-entry>.card:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -257,7 +325,7 @@ html.editor-busy main,html.editor-busy header,html.editor-busy footer{pointer-ev
  <nav class="wrap nav" aria-label="Main navigation">
   <a class="brand" href="#home" aria-label="Andrew Sarraiocco, home"><span class="brand-mark" aria-hidden="true">AS.</span><span id="brand-name">Andrew Sarraiocco</span><span style="display:none"> — Mechanical engineering</span></a>
   <div class="nav-links" id="nav-links">
-   <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+   <a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
   </div>
   <div class="nav-actions"><button class="theme" type="button" aria-label="Switch to dark theme" title="Switch theme" id="theme-btn">◐</button><a class="btn small" data-resume target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a><button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links" type="button">☰</button></div>
  </nav>
@@ -279,22 +347,16 @@ html.editor-busy main,html.editor-busy header,html.editor-busy footer{pointer-ev
     <figcaption class="visual-foot"><div><strong id="coil-title">Fields &amp; spacetime</strong><small id="coil-caption">Toroidal winding · conceptual study</small></div><span class="visual-hint"><span class="equation">z = ±2√(r − 1)</span>Einstein–Rosen bridge</span></figcaption>
    </figure>
   </div>
-  <div class="metrics" id="hero-metrics" aria-label="Highlights from my work"></div>
  </section>
  <section class="block" id="about"><div class="wrap about-grid">
   <figure><div class="portrait" id="portrait-shell"><div class="portrait-fallback"><b>AS.</b><span>RUTGERS · MECHANICAL ENGINEERING</span></div><img id="headshot" alt="Portrait of Andrew Sarraiocco" hidden></div><figcaption class="portrait-cap"><span id="portrait-name">Andrew Sarraiocco</span><span id="portrait-grad">Class of 2027</span></figcaption></figure>
   <div class="about-copy"><h2 id="about-title">About me</h2><div id="about-paragraphs"></div><div class="skills-grid" id="skills"></div></div>
  </div></section>
  <section class="block" id="projects"><div class="wrap">
-  <div class="section-top"><div><h2 id="work-title">Selected projects</h2></div></div>
-  <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
-  <div class="project-grid" id="project-grid" aria-live="polite"></div>
+  <div class="section-top"><div><h2 id="work-title">Projects</h2></div></div>
+  <div class="timeline-filters" role="group" aria-label="Filter project branches" id="filters"></div>
+  <div class="timeline-board" id="project-grid" aria-live="polite"></div>
   <p class="work-note" id="work-note">Illustrations are conceptual.</p>
-  <div class="more-button" id="more-button"><button class="btn secondary" id="show-all" type="button"><span id="work-more">View all projects</span> <span class="arrow">→</span></button></div>
- </div></section>
- <section class="block" id="experience"><div class="wrap">
-  <div class="section-top"><div><h2 id="experience-title">Experience</h2></div></div>
-  <div class="experience-list" id="experience-list"></div>
  </div></section>
  <section class="contact" id="contact"><div class="wrap contact-panel">
   <div><h2 id="contact-title">Contact</h2><a class="email" id="email-link"></a><div id="contact-editor" hidden></div></div>
@@ -407,7 +469,7 @@ html.editor-busy main,html.editor-busy header,html.editor-busy footer{pointer-ev
     ]
   },
   "work": {
-    "h": "Selected projects",
+    "h": "Projects",
     "tag": "10 projects",
     "more": "View all projects",
     "note": "Illustrations are conceptual.",
@@ -1361,8 +1423,7 @@ const COLORS={abb:"#dce8df",voxvest:"#e9e0d5","torque-gauge":"#dce7e8",schneider
 const OUTCOMES={abb:"30 → 50+ units/week",voxvest:"1st place · 24 hours","torque-gauge":"Outperformed a ~$1,500 gauge",schneider:"~200 control boxes",dhs:"3% model accuracy improvement",nozzle:"Thermal-hydraulic design window",cubesat:"Hot / cold orbit analysis",sorter:"Autonomous working prototype","knee-brace":"Mechanical assist design","wye-valve":"Functional CAD assembly"};
 const glyphs=["ϟ","⊕","✳"];
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let filter="Featured";
-const filters=["Featured","All projects","Industry","Research","Student projects"];
+let filter="All projects";
 const home=$("home-view"),view=$("project-view");
 let lastHomeSection="projects",isProject=false;
 // Plain-text fields only. No executable markup is accepted from content.json.
@@ -1392,24 +1453,105 @@ function thumb(p){
  const sketch=(ICONS[p.icon]||"").replace("<svg","<svg aria-hidden=\"true\"");
  return `<div class="thumb" style="--thumb:${COLORS[p.id]||"#e2e9e0"}"><span class="kind">${esc(CATEGORIES[p.id]||"Project")}</span>${url?`<img src="${esc(url)}" alt="${esc(p.title)}" loading="lazy"><span hidden class="photo-fallback">${sketch}</span>`:sketch}${photoControls(k+".img",!!url)}</div>`;
 }
+const TRACKS=[
+ {label:"Industry",key:"industry"},
+ {label:"Research",key:"research"},
+ {label:"Student projects",key:"student"}
+];
+const trackFor=p=>TRACKS.find(t=>t.label===CATEGORIES[p.id])||TRACKS[2];
+const startDate=p=>{
+ const text=String(p.when||""),year=text.match(/\b(?:19|20)\d{2}\b/);
+ const month=text.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/i);
+ const first=month?month[0].slice(0,3).toLowerCase():"";
+ return {year:year?Number(year[0]):0,month:["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(first)+1};
+};
 function card(p){
- const k=projectKey(p);
- const body=`${thumb(p)}<div class="card-body">${field(k+".org","div","org",false,"Organization")}${field(k+".title","h3","",false,"Project title")}<div class="card-bottom">${field(k+".summary","span","outcome",false,"Card result")}<span class="card-arrow"><span class="arrow" aria-hidden="true">↗</span></span></div>${ED?`<a class="editor-case-link" href="${byRoute(p.id)}">Edit full case study ↗</a>`:""}</div>`;
- return ED?`<article class="card">${body}</article>`:`<a class="card" href="${byRoute(p.id)}">${body}</a>`;
+ const k=projectKey(p),track=trackFor(p),xpIndex=DATA.xp.items.findIndex(x=>x.to===p.id);
+ const role=xpIndex>=0?field("xp.items."+xpIndex+".role","div","timeline-role",false,"Position"):"";
+ const body=`${thumb(p)}<div class="card-body"><div class="timeline-meta">${field(k+".when","span","timeline-date",false,"Project dates")}<span class="timeline-cat"><i class="branch-dot" aria-hidden="true"></i>${esc(track.label)}</span></div>${field(k+".org","div","org",false,"Organization")}${field(k+".title","h3","",false,"Project title")}${role}<div class="card-bottom">${field(k+".summary","span","outcome",false,"Card result")}<span class="card-arrow"><span class="arrow" aria-hidden="true">↗</span></span></div>${ED?`<a class="editor-case-link" href="${byRoute(p.id)}">Edit full case study ↗</a>`:""}</div>`;
+ return ED?`<article class="card timeline-card">${body}</article>`:`<a class="card timeline-card" href="${byRoute(p.id)}">${body}</a>`;
 }
 function orderedProjects(){
  const ids=[...new Set([...DATA.work.featured,...DATA.work.others,...DATA.projects.map(p=>p.id)])];
- return ids.map(byId).filter(Boolean)
+ return ids.map(byId).filter(Boolean).sort((a,b)=>{
+  const aa=startDate(a),bb=startDate(b);return bb.year-aa.year||bb.month-aa.month;
+ });
+}
+let timelineRAF=0,timelineHover="";
+function drawTimeline(){
+ timelineRAF=0;
+ const board=$("project-grid"),canvas=board.querySelector(".timeline-lines");
+ if(!canvas||!board.clientWidth||!board.clientHeight)return;
+ const c=canvas.getContext("2d");if(!c)return;
+ const W=board.clientWidth,H=board.clientHeight,d=Math.min(window.devicePixelRatio||1,1.6);
+ // Keep canvas layout-independent and sized to its responsive board.
+ canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
+ c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);c.lineCap="round";c.lineJoin="round";
+ const rect=board.getBoundingClientRect(),styles=getComputedStyle($("projects")),mobile=matchMedia("(max-width: 760px)").matches;
+ const pos=el=>{const r=el.getBoundingClientRect();return{x:r.left+r.width/2-rect.left,y:r.top+r.height/2-rect.top}};
+ const rows=[...board.querySelectorAll(".timeline-year")].map(row=>{
+  const origin=pos(row.querySelector(".timeline-year-node"));
+  const lanes=[...row.querySelectorAll(".timeline-lane")].map(lane=>{
+   const points=[...lane.querySelectorAll(".timeline-node")].map(pos);
+   return {key:lane.dataset.track,points};
+  }).filter(l=>l.points.length);
+  return {origin,lanes};
+ });
+ if(!rows.length)return;
+ const trunkColor=styles.getPropertyValue("--axis").trim()||"#a2a29b";
+ c.strokeStyle=trunkColor;c.globalAlpha=.55;c.lineWidth=1.24;c.beginPath();c.moveTo(rows[0].origin.x,Math.max(0,rows[0].origin.y-13));
+ const final=rows[rows.length-1],end=Math.max(final.origin.y,...final.lanes.flatMap(l=>l.points.map(p=>p.y)))+11;
+ c.lineTo(final.origin.x,Math.min(H-3,end));c.stroke();c.globalAlpha=1;
+ for(const row of rows){
+  const {origin}=row;
+  // Furthest branches first; each independent line forks off the chronological spine.
+  const lanes=[...row.lanes].sort((a,b)=>b.points[0].x-a.points[0].x);
+  for(let i=0;i<lanes.length;i++){
+   const lane=lanes[i],first=lane.points[0],last=lane.points[lane.points.length-1],color=styles.getPropertyValue("--"+lane.key).trim()||trunkColor;
+   const sy=mobile?Math.max(origin.y,first.y-27):origin.y,turnY=mobile?sy+9:Math.min(first.y-13,sy+8+(lanes.length-1-i)*5);
+   const bx=first.x,dx=bx-origin.x;
+   c.strokeStyle=color;
+   const active=timelineHover===lane.key;
+   c.globalAlpha=active?1:(timelineHover?0.42:0.76);c.lineWidth=active?2.25:1.55;
+   c.shadowColor=color;c.shadowBlur=active?5:0;
+   c.beginPath();c.moveTo(origin.x,sy);
+   c.bezierCurveTo(origin.x+Math.min(16,dx*.22),sy,bx-Math.min(25,dx*.34),turnY,bx-7,turnY);
+   c.quadraticCurveTo(bx,turnY,bx,Math.min(first.y,turnY+10));
+   c.lineTo(bx,last.y);c.stroke();
+   for(const p of lane.points){c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x+12,p.y);c.stroke()}
+   c.globalAlpha=1;c.shadowBlur=0;
+  }
+ }
+}
+function scheduleTimeline(){
+ if(timelineRAF)cancelAnimationFrame(timelineRAF);
+ timelineRAF=requestAnimationFrame(drawTimeline);
 }
 function renderProjects(){
- const ps=orderedProjects().filter(p=>filter==="Featured"?DATA.work.featured.includes(p.id):filter==="All projects"||CATEGORIES[p.id]===filter);
- $("filters").innerHTML=filters.map(f=>`<button type="button" class="filter" data-filter="${esc(f)}" aria-pressed="${f===filter}">${esc(f)}</button>`).join("");
- $("project-grid").innerHTML=ps.map(card).join("");
- $("more-button").hidden=filter==="All projects";
+ const tracks=filter==="All projects"?TRACKS:TRACKS.filter(t=>t.label===filter);
+ const ps=orderedProjects().filter(p=>filter==="All projects"||trackFor(p).label===filter);
+ const filters=["All projects",...TRACKS.map(t=>t.label)];
+ $("filters").innerHTML=filters.map(f=>{
+  const track=TRACKS.find(t=>t.label===f);
+  return `<button type="button" class="filter"${track?` data-track="${track.key}"`:""} data-filter="${esc(f)}" aria-pressed="${f===filter}" aria-label="${esc(f)}">${track?'<i class="track-dot" aria-hidden="true"></i>':""}${esc(track?f:"All")}</button>`;
+ }).join("");
+ const years=[...new Set(ps.map(p=>startDate(p).year))];
+ const board=$("project-grid");board.dataset.filtered=String(filter!=="All projects");timelineHover="";
+ board.innerHTML=ps.length?`<canvas class="timeline-lines" aria-hidden="true"></canvas>${years.map(year=>`<div class="timeline-year" aria-label="${year||"Undated projects"}"><div class="timeline-year-axis"><span class="timeline-year-mark">${year||"Other"}</span><span class="timeline-year-node" aria-hidden="true"></span></div>${tracks.map(track=>`<div class="timeline-lane" data-track="${track.key}">${ps.filter(p=>startDate(p).year===year&&trackFor(p).key===track.key).map(p=>`<div class="timeline-entry"><i class="timeline-node" aria-hidden="true"></i>${card(p)}</div>`).join("")}</div>`).join("")}</div>`).join("")}`:'<p class="timeline-empty">No projects in this branch.</p>';
+ scheduleTimeline();
 }
-function selectFilter(f){filter=f;renderProjects()}
-$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b||busy)return;selectFilter(b.dataset.filter);$("filters").querySelector('[aria-pressed="true"]').focus()});
-$("show-all").addEventListener("click",()=>{if(busy)return;selectFilter("All projects");$("projects").scrollIntoView({behavior:still?"auto":"smooth"});$("filters").querySelector('[aria-pressed="true"]').focus({preventScroll:true})});
+function selectFilter(f){if(f==="All projects"||TRACKS.some(t=>t.label===f)){filter=f;renderProjects()}}
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b||busy)return;selectFilter(b.dataset.filter);$("filters").querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})});
+// Highlight the corresponding branch on pointer or keyboard focus.
+const timelineBoard=$("project-grid");
+const setTimelineHover=key=>{if(key!==timelineHover){timelineHover=key;scheduleTimeline()}};
+timelineBoard.addEventListener("pointerover",e=>setTimelineHover(e.target.closest?.(".timeline-lane")?.dataset.track||""));
+timelineBoard.addEventListener("pointerleave",()=>setTimelineHover(""));
+timelineBoard.addEventListener("focusin",e=>setTimelineHover(e.target.closest?.(".timeline-lane")?.dataset.track||""));
+timelineBoard.addEventListener("focusout",e=>setTimelineHover(e.relatedTarget?.closest?.(".timeline-lane")?.dataset.track||""));
+timelineBoard.addEventListener("input",()=>{if(ED)scheduleTimeline()});
+if("ResizeObserver" in window)new ResizeObserver(scheduleTimeline).observe(timelineBoard);
+else addEventListener("resize",scheduleTimeline,{passive:true});
 function renderAll(){
  fieldInside("brand-name","site.name",false,"Your name");
  $("hero-name").innerHTML=field("hero.school","span","",false,"Discipline, school and graduation");
@@ -1417,10 +1559,7 @@ function renderAll(){
  fieldInside("hero-lede","hero.lede",false,"Introduction");
  fieldInside("hero-cta","hero.cta1",false,"Project button text");fieldInside("hero-resume","hero.resumeLabel",false,"Resume button text");
  fieldInside("coil-topic","site.toroidTopic",false,"Visual topic");fieldInside("coil-title","site.toroidTitle",false,"Visual title");fieldInside("coil-caption","site.toroidCaption",false,"Visual caption");
- $("hero-metrics").innerHTML=DATA.hero.stats.map((v,i)=>`<div class="metric">${field("hero.stats."+i+".v","strong","",true,"Metric value")}${field("hero.stats."+i+".l","span","",false,"Metric label")}</div>`).join("");
- fieldInside("work-title","work.h",false,"Project section title");fieldInside("work-note","work.note",false,"Project note");fieldInside("work-more","work.more",false,"More projects button");
- fieldInside("experience-title","xp.h",false,"Experience heading");
- $("experience-list").innerHTML=DATA.xp.items.map((x,i)=>`<a class="experience-item" href="${byRoute(x.to)}"><div>${field("xp.items."+i+".co","div","co",false,"Company or organization")}${field("xp.items."+i+".role","div","role",false,"Position")}</div>${field("xp.items."+i+".win","div","win",false,"Achievement")}<span class="time">${field("xp.items."+i+".when","span","",false,"Dates")} <span class="arrow" aria-hidden="true">↗</span></span></a>`).join("");
+ fieldInside("work-title","work.h",false,"Project section title");fieldInside("work-note","work.note",false,"Project note");
  fieldInside("about-title","about.h",false,"About heading");
  $("about-paragraphs").innerHTML=DATA.about.paras.map((p,i)=>field("about.paras."+i,"p","",false,"About paragraph")).join("")+addField("about.paras","text","Paragraph");
  $("skills").innerHTML=DATA.about.skills.map((s,i)=>`<article class="skill">${field("about.skills."+i+".h","h3","",false,"Skill category")}${field("about.skills."+i+".p","p","",false,"Skills")}</article>`).join("")+addField("about.skills","skill","Skill category");
@@ -1456,21 +1595,21 @@ function closeMenu(){$("nav-links").classList.remove("open");$("mobile-menu").se
 $("mobile-menu").addEventListener("click",()=>{const open=$("nav-links").classList.toggle("open");$("mobile-menu").setAttribute("aria-expanded",String(open));$("mobile-menu").setAttribute("aria-label",open?"Close navigation":"Open navigation");$("mobile-menu").textContent=open?"×":"☰"});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("nav-links").classList.contains("open")){closeMenu();$("mobile-menu").focus()}});
 document.addEventListener("click",e=>{const a=e.target.closest("a");if(a?.hash?.startsWith("#project/")&&!isProject){const section=a.closest("section[id]");lastHomeSection=section?.id==="home"?"projects":section?.id||"projects"}if(a?.closest("header")||a?.closest("footer"))closeMenu()});
-const sections=["home","about","projects","experience","contact"];
+const sections=["home","about","projects","contact"];
 function setActive(id){document.querySelectorAll(".nav-links a").forEach(a=>{if(a.hash==="#"+id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}
 function route(initial=false){
  let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash)}catch{}
  const p=byId(hash.startsWith("project/")?hash.slice(8):hash);
  if(p){isProject=true;home.hidden=true;renderCase(p);view.hidden=false;document.title=p.title+" — "+DATA.site.name;setActive("projects");window.scrollTo({top:0,behavior:"instant"});if(!initial){view.querySelector("h1").setAttribute("tabindex","-1");view.querySelector("h1").focus({preventScroll:true})}}
- else{const was=isProject;isProject=false;view.hidden=true;home.hidden=false;document.title=DATA.site.name+" — Mechanical Engineering";const section=sections.includes(hash)?hash:"home";setActive(section);if(section!=="home"||was||!initial)requestAnimationFrame(()=>$(section).scrollIntoView({behavior:was||initial||still?"instant":"smooth"}));if(was)requestAnimationFrame(draw)}
+ else{const was=isProject;isProject=false;view.hidden=true;home.hidden=false;document.title=DATA.site.name+" — Mechanical Engineering";const section=hash==="experience"?"projects":sections.includes(hash)?hash:"home";setActive(section);if(section!=="home"||was||!initial)requestAnimationFrame(()=>$(section).scrollIntoView({behavior:was||initial||still?"instant":"smooth"}));if(was){requestAnimationFrame(refreshArtwork);scheduleTimeline()}}
  closeMenu();syncMotion()
 }
 addEventListener("hashchange",()=>route());
 let spyFrame=0;addEventListener("scroll",()=>{if(isProject||spyFrame)return;spyFrame=requestAnimationFrame(()=>{spyFrame=0;let dest="home";sections.forEach(id=>{if($(id).getBoundingClientRect().top<150)dest=id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-20&&scrollY>100)dest="contact";setActive(dest)})},{passive:true});
 let currentTheme="light";try{currentTheme=localStorage.getItem("as-portfolio-theme")||"light"}catch{}
-function applyTheme(t){currentTheme=t==="dark"?"dark":"light";document.documentElement.dataset.theme=currentTheme;$("theme-btn").textContent=currentTheme==="dark"?"☀":"◐";$("theme-btn").setAttribute("aria-label",currentTheme==="dark"?"Switch to light theme":"Switch to dark theme");document.querySelector('meta[name="theme-color"]').content=currentTheme==="dark"?"#121a25":"#f6f2e9";try{localStorage.setItem("as-portfolio-theme",currentTheme)}catch{}}
+function applyTheme(t){currentTheme=t==="dark"?"dark":"light";document.documentElement.dataset.theme=currentTheme;$("theme-btn").textContent=currentTheme==="dark"?"☀":"◐";$("theme-btn").setAttribute("aria-label",currentTheme==="dark"?"Switch to light theme":"Switch to dark theme");document.querySelector('meta[name="theme-color"]').content=currentTheme==="dark"?"#121a25":"#f6f2e9";try{localStorage.setItem("as-portfolio-theme",currentTheme)}catch{};scheduleTimeline()}
 applyTheme(currentTheme);$("theme-btn").addEventListener("click",()=>applyTheme(currentTheme==="dark"?"light":"dark"));
-let syncMotion = () => {};
+let syncMotion = () => {},refreshArtwork = () => {};
 function initArtwork() {
  // A conceptual union of a normalized Einstein–Rosen spatial embedding and a copper toroidal winding.
  // The animated light traces are artistic notation, not a simulated electromagnetic/gravitational coupling.
@@ -1710,7 +1849,7 @@ cv.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)r
 cv.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;angle=drag.angle+(e.clientX-drag.x)*.012;tilt=clamp(drag.tilt+(e.clientY-drag.y)*.006,-.44,.44);draw()});
 const stopDrag=e=>{if(drag?.id===e.pointerId){drag=null;targetAngle=angle;syncMotion()}};
 cv.addEventListener("pointerup",stopDrag);cv.addEventListener("pointercancel",stopDrag);cv.addEventListener("lostpointercapture",stopDrag);
-draw();updateMotionButton();
+draw();updateMotionButton();refreshArtwork=draw;
 if("ResizeObserver" in window){
  new ResizeObserver(draw).observe(cv);
 }else{
@@ -1767,6 +1906,7 @@ function normalizeContent(input){
  if(out.hero.school==="Rutgers ’27")out.hero.school=DEFAULT_DATA.hero.school;
  if(out.hero.lede==="Mechanical engineering student. I build, test, and refine hardware for problems that matter.")out.hero.lede=DEFAULT_DATA.hero.lede;
  if(out.contact.h==="Let’s build something.")out.contact.h=DEFAULT_DATA.contact.h;
+ if(out.work.h==="Selected projects")out.work.h=DEFAULT_DATA.work.h;
  out.schemaVersion=version;
  const ids=new Set(out.projects.map(p=>p.id));
  out.work.featured=[...new Set(out.work.featured.filter(id=>ids.has(id)))];
