@@ -1,0 +1,518 @@
+{
+  "site": {
+    "name": "Andrew Sarraiocco",
+    "footer": "© 2026 Andrew Sarraiocco",
+    "bridgeTitle": "Einstein–Rosen bridge",
+    "bridgeCaption": "Conceptual spacetime illustration",
+    "bridgeTopic": "GENERAL RELATIVITY",
+    "toroidTopic": "FIELDS & GEOMETRY",
+    "toroidTitle": "Fields & spacetime",
+    "toroidCaption": "Toroidal winding · conceptual study"
+  },
+  "hero": {
+    "pre": "Mechanical Engineering · Rutgers · Class of 2027",
+    "h1": "Andrew Sarraiocco",
+    "lede": "I’m interested in experimental hardware, applied physics, and energy systems.",
+    "stats": [
+      {
+        "v": "30 → *50+*",
+        "l": "Units/week · ABB"
+      },
+      {
+        "v": "~200",
+        "l": "Hospital controls commissioned"
+      },
+      {
+        "v": "*$5*",
+        "l": "Torque gauge amplifier"
+      },
+      {
+        "v": "*1st* place",
+        "l": "IEEE Social Good · 24 h"
+      }
+    ],
+    "cta1": "Selected work",
+    "cta2": "Get in touch",
+    "hud": [
+      {
+        "k": "Failure rate",
+        "v": "−15%+"
+      },
+      {
+        "k": "Cycle time",
+        "v": "−15%+"
+      },
+      {
+        "k": "Output per week",
+        "v": "*30 → 50+*"
+      }
+    ],
+    "link": "ABB production tooling →",
+    "linkTo": "abb",
+    "titleLead": "Andrew",
+    "titleEmph": "Sarraiocco",
+    "school": "Mechanical Engineering · Rutgers ’27",
+    "resumeLabel": "View résumé"
+  },
+  "drives": {
+    "h": "Interests",
+    "tag": "Engineering that helps the world",
+    "items": [
+      {
+        "t": "Power and electrification",
+        "p": "Cleaner, more reliable energy — from the grid to the next generation of power systems.",
+        "link": "ABB tooling →",
+        "to": "abb"
+      },
+      {
+        "t": "Space",
+        "p": "The physics of space, from rocket thermal systems to orbital environments.",
+        "link": "Rocket nozzle project →",
+        "to": "nozzle"
+      },
+      {
+        "t": "Engineering for people",
+        "p": "Assistive technology, safer environments, and engineering that improves lives.",
+        "link": "VoxVest →",
+        "to": "voxvest"
+      }
+    ]
+  },
+  "work": {
+    "h": "Projects",
+    "tag": "10 projects",
+    "more": "View all projects",
+    "note": "*Illustrations are conceptual.",
+    "featured": [
+      "voxvest",
+      "torque-gauge",
+      "nozzle",
+      "abb",
+      "schneider",
+      "dhs"
+    ],
+    "others": [
+      "cubesat",
+      "sorter",
+      "knee-brace",
+      "wye-valve"
+    ]
+  },
+  "xp": {
+    "h": "Experience",
+    "tag": "2024 → now",
+    "items": [
+      {
+        "to": "abb",
+        "co": "ABB",
+        "role": "Manufacturing Engineering Intern",
+        "win": "Raised weekly throughput from 30 to 50+ units with new production tooling",
+        "when": "May – Aug 2026"
+      },
+      {
+        "to": "schneider",
+        "co": "Schneider Electric",
+        "role": "System Application Engineer Intern",
+        "win": "Automated HVAC airflow with ~200 control boxes in a NYC hospital",
+        "when": "Aug 2025 – May 2026"
+      },
+      {
+        "to": "dhs",
+        "co": "U.S. DHS Transportation Security Lab",
+        "role": "Mechanical Engineering Research Intern (ORISE)",
+        "win": "Built a curve-fitting method the lab adopted for ongoing testing",
+        "when": "May – Aug 2025"
+      },
+      {
+        "to": "torque-gauge",
+        "co": "Tse Research Group, Rutgers",
+        "role": "Undergraduate Researcher",
+        "win": "Built a torque gauge that outperformed a ~$1,500 commercial unit",
+        "when": "Sep 2024 – Present"
+      }
+    ]
+  },
+  "about": {
+    "h": "About me",
+    "photo": "headshot.jpg",
+    "paras": [
+      "Rutgers Mechanical Engineering ’27. GPA: 3.93. Dean’s List every semester. I enjoy the work between an idea and a working system — design, fabrication, testing, and field troubleshooting.",
+      "My research focuses on experimental instruments and atmospheric cold-plasma nanomaterial synthesis. I’m seeking hands-on, technically challenging rotational or entry-level roles with meaningful impact."
+    ],
+    "skills": [
+      {
+        "h": "CAD and simulation",
+        "p": "SOLIDWORKS and SOLIDWORKS Simulation, Ansys Fluent (FEA, CFD), Thermal Desktop, Onshape, Fusion 360 (CAM), LTspice"
+      },
+      {
+        "h": "Hardware and fabrication",
+        "p": "Arduino, ESP32 and Raspberry Pi, PLCs and building management systems, soldering, mill and lathe, 3D printing"
+      },
+      {
+        "h": "Programming and analysis",
+        "p": "Python (NumPy, Pandas, SciPy, Matplotlib), MATLAB/Simulink, C++, Linux, Excel"
+      },
+      {
+        "h": "Certifications and honors",
+        "p": "Certified SOLIDWORKS Associate, GD&T, Advanced Electrical Safety, OSHA 30-Hour Construction, CPR/AED. Pi Tau Sigma, Junior and Senior Year Engineering Merit Scholarships."
+      }
+    ],
+    "grad": "Class of 2027",
+    "fallback": "RUTGERS · MECHANICAL ENGINEERING"
+  },
+  "contact": {
+    "h": "Contact",
+    "p": "Email me at *andrew.sarraiocco@gmail.com*. I'm in Northfield and New Brunswick, New Jersey.",
+    "email": "andrew.sarraiocco@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/andrew-sarraiocco",
+    "resume": "Andrew Sarraiocco Resume.pdf"
+  },
+  "projects": [
+    {
+      "id": "abb",
+      "icon": "tool",
+      "title": "Production Tooling Redesign",
+      "org": "ABB",
+      "tag": "Manufacturing Engineering Intern",
+      "when": "May 2026 – August 2026",
+      "place": "Hackettstown, NJ",
+      "tools": [
+        "Design for manufacturing",
+        "CAD",
+        "Engineering drawings",
+        "Excel",
+        "Work balancing",
+        "Process capability"
+      ],
+      "aim": "Increase production throughput, safety, and reliability.",
+      "head": "New tooling took weekly output from 30 units to more than 50.",
+      "c": "Slow operations, failures, and undocumented tooling limited output.",
+      "s": [
+        "Analyzed line data in Excel using work balancing and process capability.",
+        "Designed custom tooling using design-for-manufacturing principles.",
+        "Reverse-engineered undocumented tooling into CAD models and engineering drawings."
+      ],
+      "r": "Failure rate and cycle time fell by over 15%; safety improved and weekly output rose from 30 to 50+.",
+      "stats": [
+        {
+          "v": "30 → 50+",
+          "l": "Units per week"
+        },
+        {
+          "v": ">15%",
+          "l": "Lower failure rate"
+        },
+        {
+          "v": ">15%",
+          "l": "Shorter operation time"
+        }
+      ],
+      "img": "",
+      "team": "",
+      "award": "",
+      "summary": "30 → 50+ units/week"
+    },
+    {
+      "id": "voxvest",
+      "icon": "vox",
+      "title": "VoxVest",
+      "org": "Rutgers IEEE Build-a-thon",
+      "tag": "Haptic wearable for the deaf-blind community",
+      "when": "April 2026",
+      "award": "1st place, Social Good Challenge (IEEE × RU HART)",
+      "team": "Multidisciplinary team of electrical, computer science and mechanical engineering students",
+      "tools": [
+        "Raspberry Pi",
+        "Computer vision",
+        "Haptics",
+        "SSH and Linux",
+        "Rapid prototyping",
+        "Systems integration"
+      ],
+      "aim": "A wearable for navigation and two-way communication for deaf-blind users.",
+      "head": "A vest that sees for its wearer and speaks through touch.",
+      "c": "Build an affordable assistive prototype during Rutgers’ first 24-hour IEEE Build-a-thon.",
+      "s": [
+        "Led a multidisciplinary team integrating computer vision, haptics, and Morse code.",
+        "Managed remote Raspberry Pi deployment over SSH and resolved network issues.",
+        "Troubleshot hardware-software communication and dependency failures; integrated the physical prototype."
+      ],
+      "r": "Working prototype in 24 hours; first place in Social Good.",
+      "stats": [
+        {
+          "v": "1st",
+          "l": "Social Good category"
+        },
+        {
+          "v": "24 h",
+          "l": "From idea to working prototype"
+        }
+      ],
+      "img": "",
+      "place": "",
+      "summary": "1st place · 24 hours"
+    },
+    {
+      "id": "torque-gauge",
+      "icon": "gauge",
+      "title": "Precision Torque Gauge",
+      "org": "Tse Research Group, Rutgers",
+      "tag": "Low-cost lab instrument for energetics research",
+      "when": "September 2024 – Present",
+      "tools": [
+        "SOLIDWORKS",
+        "FEA",
+        "Load cell and amplifier",
+        "Microcontroller programming",
+        "Fabrication",
+        "Data acquisition"
+      ],
+      "aim": "Build affordable, accurate torque instrumentation for research.",
+      "head": "An in-house instrument that outperformed a ~$1,500 commercial gauge.",
+      "c": "The commercial reference gauge cost approximately $1,500.",
+      "s": [
+        "Reverse-engineered, redesigned, fabricated, and programmed a gauge using lab materials and a $5 amplifier.",
+        "Validated components in SOLIDWORKS FEA.",
+        "Integrating circuitry to automate research data acquisition."
+      ],
+      "r": "Prototype measured more accurately than the ~$1,500 commercial reference.",
+      "stats": [
+        {
+          "v": "$5",
+          "l": "Load cell amplifier cost"
+        },
+        {
+          "v": "~$1,500",
+          "l": "Commercial unit it outperformed"
+        }
+      ],
+      "img": "",
+      "place": "",
+      "team": "",
+      "award": "",
+      "summary": "Outperformed a ~$1,500 gauge"
+    },
+    {
+      "id": "schneider",
+      "icon": "hvac",
+      "title": "Hospital HVAC Automation",
+      "org": "Schneider Electric",
+      "tag": "System Application Engineer Intern",
+      "when": "August 2025 – May 2026",
+      "place": "New York City",
+      "tools": [
+        "PLCs",
+        "Building management systems",
+        "VAV and CAV control",
+        "Commissioning",
+        "Troubleshooting"
+      ],
+      "aim": "Automate clinical airflow for a New York City hospital expansion.",
+      "head": "About 200 control boxes, five floors, and no room for error on airflow.",
+      "c": "Clinical spaces require tightly controlled airflow for patient safety.",
+      "s": [
+        "Commissioned ~200 control boxes across five floors.",
+        "Programmed VAV and CAV room PLC automation and optimized control logic.",
+        "Troubleshot building-management communication with a three-engineer team and coordinated with contractors and project managers."
+      ],
+      "r": "Automated five floors for improved airflow, temperature control, air quality, and energy efficiency.",
+      "stats": [
+        {
+          "v": "~200",
+          "l": "Control boxes configured"
+        },
+        {
+          "v": "5",
+          "l": "Hospital floors automated"
+        }
+      ],
+      "img": "",
+      "team": "",
+      "award": "",
+      "summary": "~200 control boxes"
+    },
+    {
+      "id": "nozzle",
+      "icon": "nozzle",
+      "title": "Rocket Nozzle Thermal Optimization",
+      "org": "Rutgers University",
+      "tag": "Regenerative cooling, multiphysics CFD",
+      "when": "February 2026 – May 2026",
+      "team": "Team project with Preisha and Scott",
+      "tools": [
+        "Ansys Fluent",
+        "MATLAB",
+        "NIST thermophysical data",
+        "CFD",
+        "Heat transfer"
+      ],
+      "aim": "Optimize regenerative liquid-hydrogen cooling in a rocket nozzle.",
+      "head": "Liquid hydrogen runs through the nozzle wall to keep it from melting. The question is how hard you can push it.",
+      "c": "Balance copper-wall thermal limits against turbopump pressure loads, accounting for sharp pseudo-critical hydrogen property changes.",
+      "s": [
+        "Modeled coupled thermal-hydraulic behavior in Ansys Fluent.",
+        "Built piecewise-linear property tables using NIST data.",
+        "Mapped temperature, pressure, and enthalpy gradients in MATLAB."
+      ],
+      "r": "Defined a design window for wall protection with manageable turbopump pressure loads.",
+      "img": "",
+      "place": "",
+      "award": "",
+      "stats": [],
+      "summary": "Thermal-hydraulic design window"
+    },
+    {
+      "id": "cubesat",
+      "icon": "sat",
+      "title": "CubeSat Thermal Model",
+      "org": "Space Technology Association at Rutgers",
+      "tag": "Thermal team member, freshman year",
+      "when": "September 2023 – May 2024",
+      "tools": [
+        "Thermal Desktop",
+        "Orbital thermal analysis",
+        "Hot and cold case analysis"
+      ],
+      "aim": "Assess the thermal survival of a CubeSat throughout its orbit.",
+      "head": "Mapping the hottest and coldest moments of a satellite's orbit.",
+      "c": "Components must tolerate transitions between sunlight and Earth’s shadow.",
+      "s": [
+        "Built Thermal Desktop simulations using orbit parameters, material properties, and heat-node locations.",
+        "Generated hot- and cold-case thermal maps."
+      ],
+      "r": "Verified component temperature limits and informed coolant selection.",
+      "img": "",
+      "place": "",
+      "team": "",
+      "award": "",
+      "stats": [],
+      "summary": "Hot / cold orbit analysis"
+    },
+    {
+      "id": "dhs",
+      "icon": "curve",
+      "title": "Curve Fitting for Security Testing",
+      "org": "U.S. DHS Transportation Security Lab",
+      "tag": "Mechanical Engineering Research Intern (ORISE)",
+      "when": "May 2025 – August 2025",
+      "place": "Atlantic City, NJ",
+      "tools": [
+        "Python",
+        "NumPy and SciPy",
+        "Curve fitting",
+        "Data analysis",
+        "Technical presentation"
+      ],
+      "aim": "Improve mechanical test-data modeling.",
+      "head": "A better fit, and a lab that kept using it.",
+      "c": "Research conclusions depend on model accuracy.",
+      "s": [
+        "Developed Python curve-fitting and analysis methods.",
+        "Presented findings to about 30 federal officials."
+      ],
+      "r": "Model accuracy improved by 3%; the lab adopted the method for ongoing testing.",
+      "stats": [
+        {
+          "v": "3%",
+          "l": "More accurate models"
+        },
+        {
+          "v": "~30",
+          "l": "Federal officials briefed"
+        }
+      ],
+      "img": "",
+      "team": "",
+      "award": "",
+      "summary": "3% model accuracy improvement"
+    },
+    {
+      "id": "sorter",
+      "icon": "sort",
+      "title": "Automatic Recycling Sorter",
+      "org": "Intro to Mechatronics, Rutgers",
+      "tag": "Arduino-controlled sorting machine",
+      "when": "February 2025 – May 2025",
+      "team": "Five-person team",
+      "tools": [
+        "Arduino Mega",
+        "C++",
+        "Ultrasonic and inductive sensors",
+        "Linear actuators",
+        "3D printing"
+      ],
+      "aim": "Autonomously sort metal, organic, and paper/plastic recyclables.",
+      "head": "Three bins, two sensors, no human sorting.",
+      "c": "Build a three-category sorter for Intro to Mechatronics.",
+      "s": [
+        "Programmed Arduino Mega in C++ for sensor input and actuator control.",
+        "Used ultrasonic and inductive sensors and linear actuators.",
+        "Collaborated on 3D-printed custom components and testing."
+      ],
+      "r": "Working autonomous sorter successfully separated three categories.",
+      "img": "",
+      "place": "",
+      "award": "",
+      "stats": [],
+      "summary": "Autonomous working prototype"
+    },
+    {
+      "id": "knee-brace",
+      "icon": "knee",
+      "title": "Mechanical Unloader Knee Brace",
+      "org": "Rutgers University",
+      "tag": "Spring-cam assist mechanism",
+      "when": "September 2025 – December 2025",
+      "team": "Seven-person team",
+      "tools": [
+        "Onshape",
+        "SOLIDWORKS",
+        "SOLIDWORKS Simulation",
+        "Material selection"
+      ],
+      "aim": "Mechanically unload a user’s knee.",
+      "head": "A spring, a cam and a tension member on an ordinary brace.",
+      "c": "Add active assistance to a conventional supportive brace.",
+      "s": [
+        "Designed a spring-cam-tension mechanism collaboratively in Onshape; assembled in SOLIDWORKS.",
+        "Simulated loads in SOLIDWORKS Simulation.",
+        "Selected materials for strength, weight, and cost."
+      ],
+      "r": "Complete assist-mechanism design checked under load.",
+      "img": "",
+      "place": "",
+      "award": "",
+      "stats": [],
+      "summary": "Mechanical assist design"
+    },
+    {
+      "id": "wye-valve",
+      "icon": "wye",
+      "title": "Gated Wye Valve",
+      "org": "Computer-Aided Design, Rutgers",
+      "tag": "Firefighting hose valve",
+      "when": "September 2024 – December 2024",
+      "team": "Six-person team",
+      "tools": [
+        "SOLIDWORKS",
+        "Assemblies",
+        "Teamwork"
+      ],
+      "aim": "Design a valve for faster firefighter hose connection.",
+      "head": "Faster, more secure hose connections for firefighting.",
+      "c": "A gated wye splits one hose line into two; threaded couplings take time.",
+      "s": [
+        "Designed the gated wye valve in SOLIDWORKS.",
+        "Integrated fast-connect Storz couplings.",
+        "Coordinated team planning and deadlines."
+      ],
+      "r": "Functional CAD assembly for faster, more secure hose connections.",
+      "img": "",
+      "place": "",
+      "award": "",
+      "stats": [],
+      "summary": "Functional CAD assembly"
+    }
+  ],
+  "schemaVersion": 2
+}
