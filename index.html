@@ -342,6 +342,36 @@ html.editing .timeline-card .card-body{min-height:150px}
 }
 @media(prefers-reduced-motion:reduce){.timeline-entry>.card{transition:none}.timeline-entry>.card:hover{transform:none}}
 
+
+/* A restrained engineering-paper background, with a soft atmospheric wash. */
+#main{
+ --paper-grid:rgba(41,75,106,.047);
+ --paper-blue:rgba(92,140,183,.115);
+ --paper-blue-soft:rgba(108,152,183,.055);
+ --paper-warm:rgba(183,134,70,.052);
+ background-color:var(--bg);
+ background-image:
+  linear-gradient(var(--paper-grid) 1px,transparent 1px),
+  linear-gradient(90deg,var(--paper-grid) 1px,transparent 1px),
+  radial-gradient(ellipse 780px 610px at 92% 150px,var(--paper-blue),transparent 73%),
+  radial-gradient(ellipse 890px 720px at 5% 47%,var(--paper-blue-soft),transparent 76%),
+  radial-gradient(ellipse 880px 650px at 87% 96%,var(--paper-warm),transparent 76%);
+ background-size:38px 38px,38px 38px,100% 100%,100% 100%,100% 100%;
+ background-repeat:repeat,repeat,no-repeat,no-repeat,no-repeat;
+}
+:root[data-theme="dark"] #main{
+ --paper-grid:rgba(156,188,219,.06);
+ --paper-blue:rgba(67,128,186,.13);
+ --paper-blue-soft:rgba(70,118,169,.075);
+ --paper-warm:rgba(189,140,78,.048);
+}
+@media(max-width:820px){
+ #main{
+  --paper-grid:rgba(41,75,106,.034);
+  background-size:30px 30px,30px 30px,100% 100%,100% 100%,100% 100%;
+ }
+ :root[data-theme="dark"] #main{--paper-grid:rgba(156,188,219,.045)}
+}
 </style>
 </head>
 <body>
@@ -2127,6 +2157,8 @@ const wantsEditor=new URLSearchParams(location.search).has("edit");
 if(wantsEditor){$("editor-lock").hidden=false;$("editor-token").focus()}else{loadPublic()}
 
 })();
+
+
 </script>
 </body>
 </html>
