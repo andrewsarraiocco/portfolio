@@ -342,6 +342,22 @@ html.editing .timeline-card .card-body{min-height:150px}
 }
 @media(prefers-reduced-motion:reduce){.timeline-entry>.card{transition:none}.timeline-entry>.card:hover{transform:none}}
 
+
+/* Static page-wide electrical accents, separate from the animated physics figure. */
+#main{position:relative;isolation:isolate}
+.page-lightning{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;user-select:none}
+.page-lightning canvas{position:absolute;display:block;width:clamp(190px,25vw,390px);height:auto;opacity:.33}
+.page-lightning .lightning-top{right:0;top:1.2%;transform:scaleX(-1)}
+.page-lightning .lightning-middle{left:0;top:36%}
+.page-lightning .lightning-bottom{right:0;bottom:4%;transform:scaleX(-1);opacity:.26}
+:root[data-theme="dark"] .page-lightning canvas{opacity:.46;filter:brightness(1.7)}
+:root[data-theme="dark"] .page-lightning .lightning-bottom{opacity:.37}
+@media(max-width:820px){
+ .page-lightning canvas{width:clamp(110px,27vw,200px);opacity:.21}
+ .page-lightning .lightning-bottom{opacity:.17}
+ :root[data-theme="dark"] .page-lightning canvas{opacity:.29}
+ :root[data-theme="dark"] .page-lightning .lightning-bottom{opacity:.24}
+}
 </style>
 </head>
 <body>
@@ -356,6 +372,11 @@ html.editing .timeline-card .card-body{min-height:150px}
  </nav>
 </header>
 <main id="main" tabindex="-1">
+<div class="page-lightning" aria-hidden="true">
+ <canvas class="lightning-top" width="420" height="540"></canvas>
+ <canvas class="lightning-middle" width="420" height="540"></canvas>
+ <canvas class="lightning-bottom" width="420" height="540"></canvas>
+</div>
 <div id="home-view">
  <section class="hero wrap" id="home" aria-labelledby="hero-heading">
   <div class="hero-grid">
@@ -2126,6 +2147,51 @@ try{localStorage.removeItem("pf-gh-token")}catch{}
 const wantsEditor=new URLSearchParams(location.search).has("edit");
 if(wantsEditor){$("editor-lock").hidden=false;$("editor-token").focus()}else{loadPublic()}
 
+})();
+
+// Render decorative lightning into the page background once, never into the hero animation.
+(function drawPageLightning(){
+ const canvases=document.querySelectorAll(".page-lightning canvas");
+ for(let i=0;i<canvases.length;i++){
+  const canvas=canvases[i],ctx=canvas.getContext("2d");if(!ctx)continue;
+  let seed=19851+i*7253;
+  function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  function split(a,b,rough,depth){
+   if(!depth)return [a,b];
+   const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.max(1,Math.hypot(dx,dy));
+   const offset=(rnd()-.5)*len*rough;
+   const mid=[(a[0]+b[0])/2-dy/len*offset,(a[1]+b[1])/2+dx/len*offset];
+   const first=split(a,mid,rough*.83,depth-1),second=split(mid,b,rough*.83,depth-1);
+   return first.slice(0,-1).concat(second);
+  }
+  function through(anchors,rough,depth){
+   return anchors.reduce((points,a,j)=>j?points.concat(split(anchors[j-1],a,rough,depth).slice(1)):[a],[]);
+  }
+  function arc(points,strength,width){
+   ctx.lineCap="round";ctx.lineJoin="round";
+   for(let j=1;j<points.length;j++){
+    const f=j/(points.length-1),fade=Math.pow(1-f,.8),a=points[j-1],b=points[j];
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+    ctx.strokeStyle="rgba(102,172,227,"+(.14*strength*fade)+")";ctx.lineWidth=width*4.5;ctx.stroke();
+    ctx.strokeStyle="rgba(65,118,164,"+(.8*strength*fade)+")";ctx.lineWidth=width*(.25+.75*fade);ctx.stroke();
+   }
+  }
+  const layouts=[
+   [[-14,13],[48,65],[31,121],[91,180],[72,227],[125,278],[148,350],[198,405]],
+   [[-10,44],[42,87],[29,155],[93,205],[69,258],[143,306],[122,380],[184,463]],
+   [[-14,15],[55,68],[34,114],[99,148],[81,215],[141,251],[153,322],[216,362]]
+  ];
+  const main=through(layouts[i],.58,4);
+  arc(main,1,1.7);
+  // A few forked offshoots taper into the page rather than forming a repeating pattern.
+  const forks=[.23,.44,.62,.78];
+  forks.forEach((f,j)=>{
+   const a=main[Math.round(f*(main.length-1))];
+   const b=[a[0]+48+rnd()*26,a[1]+15+rnd()*32];
+   const c=[b[0]+45+rnd()*47,b[1]+30+rnd()*42];
+   arc(through([a,b,c],.82,4),.58-j*.055,1.1);
+  });
+ }
 })();
 </script>
 </body>
