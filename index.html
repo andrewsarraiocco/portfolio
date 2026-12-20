@@ -263,6 +263,31 @@ html[data-theme="dark"] #projects{--industry:#d6ad71;--research:#8dbbda;--studen
 [data-track="student"]{--branch:var(--student)}
 .timeline-board{position:relative;isolation:isolate;display:block;--track-count:3;padding:5px 0 14px}
 .timeline-board[data-filtered="true"]{--track-count:1}
+/* The combined view is a compact timeline, with branch colors preserved per project. */
+.timeline-board[data-filtered="false"]{--track-count:2}
+.timeline-board[data-filtered="false"] .timeline-year{padding-top:38px;padding-bottom:10px;row-gap:17px;column-gap:14px}
+.timeline-board[data-filtered="false"] .timeline-year-axis{top:7px}
+.timeline-board[data-filtered="false"] .timeline-lane{gap:0}
+.timeline-board[data-filtered="false"] .timeline-entry{height:100%}
+.timeline-board[data-filtered="false"] .timeline-card{display:grid;grid-template-columns:minmax(86px,.33fr) minmax(0,1fr);height:100%;min-height:135px}
+.timeline-board[data-filtered="false"] .timeline-card .thumb{aspect-ratio:auto;height:100%;min-height:135px;border-bottom:0;border-right:1px solid var(--line)}
+.timeline-board[data-filtered="false"] .timeline-card .thumb svg{max-width:74%;height:62%}
+.timeline-board[data-filtered="false"] .timeline-card .card-body{padding:12px 12px 13px;gap:5px}
+.timeline-board[data-filtered="false"] .timeline-card .timeline-cat{display:inline-flex}
+.timeline-board[data-filtered="false"] .timeline-card .card-bottom{margin-top:auto;padding-top:6px}
+.timeline-board[data-filtered="false"] .timeline-card h3{font-size:clamp(1.2rem,1.55vw,1.46rem)}
+.timeline-board[data-filtered="false"] .timeline-lane:last-child:nth-child(2){max-width:680px;grid-column:1/-1}
+@media(max-width:940px){
+ .timeline-board[data-filtered="false"]{--track-count:1}
+ .timeline-board[data-filtered="false"] .timeline-lane{max-width:680px}
+}
+@media(max-width:760px){
+ .timeline-board[data-filtered="false"] .timeline-year{row-gap:12px;padding-top:35px;padding-bottom:7px}
+ .timeline-board[data-filtered="false"] .timeline-card{display:flex;height:auto;min-height:0}
+ .timeline-board[data-filtered="false"] .timeline-card .thumb{aspect-ratio:3.4/1;height:auto;min-height:72px;border-right:0;border-bottom:1px solid var(--line)}
+ .timeline-board[data-filtered="false"] .timeline-card h3{font-size:1.33rem}
+ .timeline-board[data-filtered="false"] .timeline-card .card-body{padding:11px 12px 12px}
+}
 .timeline-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .timeline-year{position:relative;z-index:1;display:grid;grid-template-columns:repeat(var(--track-count),minmax(0,1fr));column-gap:var(--lane-gap);row-gap:13px;padding:43px 0 19px calc(var(--year-col) + var(--lane-gap))}
 .timeline-year-axis{position:absolute;left:0;top:11px;width:var(--year-col);height:25px;display:flex;justify-content:space-between;align-items:center}
@@ -1487,7 +1512,7 @@ function drawTimeline(){
  // Keep canvas layout-independent and sized to its responsive board.
  canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);c.lineCap="round";c.lineJoin="round";
- const rect=board.getBoundingClientRect(),styles=getComputedStyle($("projects")),mobile=matchMedia("(max-width: 760px)").matches;
+ const rect=board.getBoundingClientRect(),styles=getComputedStyle($("projects")),mobile=matchMedia("(max-width: 760px)").matches,compact=board.dataset.filtered==="false";
  const pos=el=>{const r=el.getBoundingClientRect();return{x:r.left+r.width/2-rect.left,y:r.top+r.height/2-rect.top}};
  const rows=[...board.querySelectorAll(".timeline-year")].map(row=>{
   const origin=pos(row.querySelector(".timeline-year-node"));
@@ -1505,10 +1530,13 @@ function drawTimeline(){
  for(const row of rows){
   const {origin}=row;
   // Furthest branches first; each independent line forks off the chronological spine.
-  const lanes=[...row.lanes].sort((a,b)=>b.points[0].x-a.points[0].x);
+  const lanes=[...row.lanes].sort((a,b)=>compact?(a.points[0].y-b.points[0].y||b.points[0].x-a.points[0].x):b.points[0].x-a.points[0].x);
+  const firstRowY=Math.min(...lanes.map(l=>l.points[0].y));
   for(let i=0;i<lanes.length;i++){
    const lane=lanes[i],first=lane.points[0],last=lane.points[lane.points.length-1],color=styles.getPropertyValue("--"+lane.key).trim()||trunkColor;
-   const sy=mobile?Math.max(origin.y,first.y-27):origin.y,turnY=mobile?sy+9:Math.min(first.y-13,sy+8+(lanes.length-1-i)*5);
+   const isFirstRow=Math.abs(first.y-firstRowY)<4;
+   const sy=compact?(isFirstRow?origin.y:Math.max(origin.y,first.y-34)):(mobile?Math.max(origin.y,first.y-27):origin.y);
+   const turnY=compact?Math.min(first.y-17,sy+(isFirstRow?9:3)):(mobile?sy+9:Math.min(first.y-13,sy+8+(lanes.length-1-i)*5));
    const bx=first.x,dx=bx-origin.x;
    c.strokeStyle=color;
    const active=timelineHover===lane.key;
@@ -1528,7 +1556,7 @@ function scheduleTimeline(){
  timelineRAF=requestAnimationFrame(drawTimeline);
 }
 function renderProjects(){
- const tracks=filter==="All projects"?TRACKS:TRACKS.filter(t=>t.label===filter);
+ const all=filter==="All projects",tracks=all?TRACKS:TRACKS.filter(t=>t.label===filter);
  const ps=orderedProjects().filter(p=>filter==="All projects"||trackFor(p).label===filter);
  const filters=["All projects",...TRACKS.map(t=>t.label)];
  $("filters").innerHTML=filters.map(f=>{
@@ -1537,7 +1565,16 @@ function renderProjects(){
  }).join("");
  const years=[...new Set(ps.map(p=>startDate(p).year))];
  const board=$("project-grid");board.dataset.filtered=String(filter!=="All projects");timelineHover="";
- board.innerHTML=ps.length?`<canvas class="timeline-lines" aria-hidden="true"></canvas>${years.map(year=>`<div class="timeline-year" aria-label="${year||"Undated projects"}"><div class="timeline-year-axis"><span class="timeline-year-mark">${year||"Other"}</span><span class="timeline-year-node" aria-hidden="true"></span></div>${tracks.map(track=>`<div class="timeline-lane" data-track="${track.key}">${ps.filter(p=>startDate(p).year===year&&trackFor(p).key===track.key).map(p=>`<div class="timeline-entry"><i class="timeline-node" aria-hidden="true"></i>${card(p)}</div>`).join("")}</div>`).join("")}</div>`).join("")}`:'<p class="timeline-empty">No projects in this branch.</p>';
+ const entry=p=>`<div class="timeline-entry"><i class="timeline-node" aria-hidden="true"></i>${card(p)}</div>`;
+ const lane=(track,projects)=>`<div class="timeline-lane" data-track="${track.key}">${projects.map(entry).join("")}</div>`;
+ board.innerHTML=ps.length?`<canvas class="timeline-lines" aria-hidden="true"></canvas>${years.map(year=>{
+  const group=ps.filter(p=>startDate(p).year===year);
+  // All: one occupied cell per project. No empty branch placeholders, and the
+  // original category remains visible through each colored label/connector.
+  // A selected branch keeps the existing single-lane layout unchanged.
+  const lanes=all?group.map(p=>lane(trackFor(p),[p])).join(""):tracks.map(track=>lane(track,group.filter(p=>trackFor(p).key===track.key))).join("");
+  return `<div class="timeline-year" aria-label="${year||"Undated projects"}"><div class="timeline-year-axis"><span class="timeline-year-mark">${year||"Other"}</span><span class="timeline-year-node" aria-hidden="true"></span></div>${lanes}</div>`;
+ }).join("")}`:'<p class="timeline-empty">No projects in this branch.</p>';
  scheduleTimeline();
 }
 function selectFilter(f){if(f==="All projects"||TRACKS.some(t=>t.label===f)){filter=f;renderProjects()}}
