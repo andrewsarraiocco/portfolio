@@ -374,7 +374,7 @@ html.editing .timeline-card .card-body{min-height:150px}
   </div>
  </section>
  <section class="block" id="about"><div class="wrap about-grid">
-  <figure><div class="portrait" id="portrait-shell"><div class="portrait-fallback"><b>AS.</b><span>RUTGERS · MECHANICAL ENGINEERING</span></div><img id="headshot" alt="Portrait of Andrew Sarraiocco" hidden></div><figcaption class="portrait-cap"><span id="portrait-name">Andrew Sarraiocco</span><span id="portrait-grad">Class of 2027</span></figcaption></figure>
+  <figure><div class="portrait" id="portrait-shell"><div class="portrait-fallback"><b>AS.</b><span>RUTGERS · MECHANICAL ENGINEERING</span></div><img id="headshot" alt="Portrait of Andrew Sarraiocco" hidden></div></figure>
   <div class="about-copy"><h2 id="about-title">About me</h2><div id="about-paragraphs"></div><div class="skills-grid" id="skills"></div></div>
  </div></section>
  <section class="block" id="projects"><div class="wrap">
@@ -1602,7 +1602,6 @@ function renderAll(){
  $("skills").innerHTML=DATA.about.skills.map((s,i)=>`<article class="skill">${field("about.skills."+i+".h","h3","",false,"Skill category")}${field("about.skills."+i+".p","p","",false,"Skills")}</article>`).join("")+addField("about.skills","skill","Skill category");
  const portrait=photoSrc(DATA.about.photo),initials=DATA.site.name.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("")+".";
  $("portrait-shell").innerHTML=`<div class="portrait-fallback"${portrait?" hidden":""}><b>${esc(initials)}</b>${field("about.fallback","span","",false,"Portrait caption")}</div>${portrait?`<img id="headshot" src="${esc(portrait)}" alt="Portrait of ${esc(DATA.site.name)}">`:""}${photoControls("about.photo",!!portrait)}`;
- fieldInside("portrait-name","site.name",false,"Your name");fieldInside("portrait-grad","about.grad",false,"Graduation year");
  fieldInside("contact-title","contact.h",false,"Contact heading");
  const c=DATA.contact,mail=c.email.trim().replace(/[\r\n]/g,""),linkedin=safeResource(c.linkedin),resume=safeResource(c.resume);
  $("email-link").href="mailto:"+mail;$("email-link").innerHTML=field("contact.email","span","",false,"Email address");$("contact-mail").href="mailto:"+mail;
